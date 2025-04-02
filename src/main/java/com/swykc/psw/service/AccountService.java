@@ -60,8 +60,7 @@ public class AccountService {
     }
 
     public User register(User user) {
-        User dbUser = userRepository.findByUserName(user.getUsername());
-        Optional.ofNullable(dbUser)
+        Optional.ofNullable(userRepository.findByUserName(user.getUsername()))
                 .ifPresent(u -> { throw new ConditionException("当前账户已存在");});
         Optional.ofNullable(user.getPassword())
                 .map(password -> { try { return RSAUtil.decrypt(password);} catch (Exception e) { throw new ConditionException("密码解密失败");}})
