@@ -11,6 +11,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class PswApplication implements CommandLineRunner {
 
@@ -31,39 +33,34 @@ public class PswApplication implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
-        // 检查并创建必要的角色
-        Role adminRole = roleRepository.findByRole("ROLE_ADMIN");
-        Role userRole = roleRepository.findByRole("ROLE_USER");
+    public void run(String... args) {
 
-        if (adminRole == null) {
-            adminRole = new Role();
-            adminRole.setId(snowflake.nextId());
-            adminRole.setRole("ROLE_ADMIN");
-            adminRole = roleRepository.save(adminRole);
-        }
+        Role adminRole = Optional.ofNullable(roleRepository.findByRole(Role.Type.ROLE_ADMIN.getValue())).orElseGet(() -> {
+            Role r = new Role();
+            r.setRoleId(snowflake.nextId());
+            r.setRole(Role.Type.ROLE_ADMIN.getValue());
+            return roleRepository.save(r);
+        });
 
-        if (userRole == null) {
-            userRole = new Role();
-            userRole.setId(snowflake.nextId());
-            userRole.setRole("ROLE_USER");
-            userRole = roleRepository.save(userRole);
-        }
+        Optional.ofNullable(roleRepository.findByRole(Role.Type.ROLE_USER.getValue())).orElseGet(() -> {
+            Role r = new Role();
+            r.setRoleId(snowflake.nextId());
+            r.setRole(Role.Type.ROLE_USER.getValue());
+            return roleRepository.save(r);
+        });
 
-        // 检查并创建管理员账户
-        User adminAccount = userRepository.findByUserName("admin");
-        if (adminAccount == null) {
+        Optional.ofNullable(userRepository.findByUserName("admin")).orElseGet(() -> {
             User u = new User();
             u.setId(snowflake.nextId());
             u.setUsername("admin");
-            u.setPassword(passwordEncoder.encode("admin")); // 直接使用明文密码进行加密
+            u.setPassword(passwordEncoder.encode("admin"));
             u.setSex("male");
             u.setAge(18);
             u.setPhone("18867102143");
             u.setEmail("admin@admin.com");
             u.setAvatar("/user/admin.png");
             u.setRole(adminRole);
-            userRepository.save(u);
-        }
+            return userRepository.save(u);
+        });
     }
 }

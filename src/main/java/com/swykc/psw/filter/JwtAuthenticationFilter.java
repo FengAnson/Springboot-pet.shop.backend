@@ -32,15 +32,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private AccountService accountService;
 
     @Autowired
-    private StringRedisTemplate stringRedisTemplate;
-
-    @Autowired
     private AuthenticationErrorHandler authenticationErrorHandler;
 
     // 登录和注册时跳过Redis检测
     private static final Set<String> EXCLUDED_PATHS = Set.of(
-            "/api/v1/users/userLogin",
-            "/api/v1/users/userRegister",
+            "/api/v1/auth/login",
+            "/api/v1/auth/register",
             "/api/v1/key/rsaPublicKey"
     );
 

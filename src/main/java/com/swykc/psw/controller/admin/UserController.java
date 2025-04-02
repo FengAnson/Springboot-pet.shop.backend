@@ -1,4 +1,4 @@
-package com.swykc.psw.controller;
+package com.swykc.psw.controller.admin;
 
 import com.swykc.psw.http.JsonResponse;
 import lombok.RequiredArgsConstructor;
@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v0")
+@RequestMapping("/api/v1/user")
 @RequiredArgsConstructor
-public class TestController {
+public class UserController {
 
     @GetMapping
     private JsonResponse<String> text(){

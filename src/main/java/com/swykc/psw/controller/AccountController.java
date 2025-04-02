@@ -13,20 +13,20 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 @RestController
-@RequestMapping("/api/v1/users")
+@RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AccountController {
 
     @Autowired
     private AccountService accountService;
 
-    @PostMapping("/userLogin")
+    @PostMapping("/login")
     private JsonResponse<String> signUp(@RequestBody User user) throws Exception {
         String token = accountService.generateToken(user);
         return JsonResponse.success(token);
     }
 
-    @PostMapping("/userRegister")
+    @PostMapping("/register")
     public JsonResponse<User> register(@RequestBody User user) {
         User u = accountService.register(user);
         return JsonResponse.success(u);

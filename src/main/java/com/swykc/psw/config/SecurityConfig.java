@@ -1,6 +1,7 @@
 package com.swykc.psw.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.swykc.psw.entity.Role;
 import com.swykc.psw.filter.JwtAuthenticationFilter;
 import com.swykc.psw.http.JsonResponse;
 import com.swykc.psw.service.AccountService;
@@ -39,10 +40,11 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(request -> request.requestMatchers(
-                        "/api/v1/users/userLogin",
-                        "/api/v1/users/userRegister",
+                        "/api/v1/auth/login",
+                        "/api/v1/auth/register",
                         "/api/v1/key/rsaPublicKey").permitAll()
-                        .requestMatchers("/api/v0").authenticated())
+                        .requestMatchers("/api/v1/user/**").hasAnyAuthority(Role.Type.ROLE_ADMIN.getValue())
+                        .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider()).addFilterBefore(
                         jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class
