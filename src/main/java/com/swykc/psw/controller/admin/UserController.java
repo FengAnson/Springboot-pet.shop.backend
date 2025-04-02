@@ -8,7 +8,6 @@ import com.swykc.psw.repositories.UserRepository;
 import com.swykc.psw.service.UserService;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
@@ -19,17 +18,15 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class UserController {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
 
     @GetMapping("/userList")
     public JsonResponse<PageVo<User>> getUserList(
             @RequestParam(name = "pageIndex", defaultValue = "0") int pageIndex,
             @RequestParam(name = "pageSize", defaultValue = "6") int pageSize,
-            User user ){
+            @ModelAttribute User user ){
         PageRequest pageRequest = PageRequest.of(pageIndex, pageSize);
 
         Specification<User> specification = (root, query, builder) -> {
@@ -45,9 +42,9 @@ public class UserController {
 
     @GetMapping("/user/{id}")
     public JsonResponse<User> getUser(@PathVariable Long id){
-        User user = userRepository.findById(id)
+        User dbUser = userRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("账户不存在"));
-        return JsonResponse.success(user);
+        return JsonResponse.success(dbUser);
     }
 
     @PostMapping("/user")
@@ -60,16 +57,17 @@ public class UserController {
         return JsonResponse.success(userService.updateUser(id, user));
     }
 
+    @DeleteMapping("/user/{id}")
+    public JsonResponse<?> delUser(@PathVariable Long id){
+        userRepository.findById(id)
+                .orElseThrow(() -> new ConditionException("账户不存在"));
+        userRepository.deleteById(id);
+        return JsonResponse.success();
+    }
+
     @PostMapping("/user/{id}/uploadAvatar")
     public JsonResponse<User> uploadUserAvatar(@PathVariable Long id, MultipartFile file) throws Exception {
         return JsonResponse.success(userService.uploadUserAvatar(id, file));
-    }
-
-    @DeleteMapping("/user/{id}")
-    public JsonResponse<User> delUser(@PathVariable Long id){
-        User user = userRepository.findById(id)
-                .orElseThrow(() -> new ConditionException("账户不存在"));
-        return JsonResponse.success(user);
     }
 
 }

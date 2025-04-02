@@ -22,25 +22,37 @@ repositories {
 }
 
 dependencies {
+    // Spring Boot 核心依赖
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.projectlombok:lombok'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
     implementation 'org.springframework.boot:spring-boot-starter-security'
-    implementation 'cn.hutool:hutool-all:5.8.24'
-    implementation 'commons-codec:commons-codec:1.15'
-    implementation 'com.auth0:java-jwt:4.4.0'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'cn.hutool:hutool-all:5.8.24'
-    implementation 'org.springframework.ai:spring-ai-openai-spring-boot-starter'
-    implementation 'com.amazonaws:aws-java-sdk-s3:1.12.691'
-//    implementation 'software.amazon.awssdk:s3:2.30.2'
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // 数据库连接
     runtimeOnly 'com.mysql:mysql-connector-j'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    implementation 'org.apache.commons:commons-lang3:3.12.0'
+
+    // JWT 认证
+    implementation 'com.auth0:java-jwt:4.4.0'
+
+    // AWS S3 SDK
+    implementation 'com.amazonaws:aws-java-sdk-s3:1.12.691'
+
+    // Lombok 和注解处理器
+    implementation 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
+
+    // 工具类
+    implementation 'cn.hutool:hutool-all:5.8.24'
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    implementation 'commons-codec:commons-codec:1.15'
+
+    // Spring AI 和 OpenAI
+    implementation 'org.springframework.ai:spring-ai-openai-spring-boot-starter'
+
+    // 测试依赖
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
 }
 
