@@ -5,6 +5,7 @@ import com.swykc.psw.entity.User;
 import com.swykc.psw.repositories.RoleRepository;
 import com.swykc.psw.repositories.UserRepository;
 import cn.hutool.core.lang.Snowflake;
+import lombok.extern.slf4j.Slf4j;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class DataInitializer {
@@ -27,32 +29,35 @@ public class DataInitializer {
     @PostConstruct
     public void initialize() {
 
-        Role adminRole = Optional.ofNullable(roleRepository.findByRole(Role.Type.ROLE_ADMIN.getValue())).orElseGet(() -> {
-            Role r = new Role();
-            r.setRoleId(snowflake.nextId());
-            r.setRole(Role.Type.ROLE_ADMIN.getValue());
-            return roleRepository.save(r);
+        Role initializeAdminRole = Optional.ofNullable(roleRepository.findByRole(Role.Type.ROLE_ADMIN.getValue())).orElseGet(() -> {
+            Role newRole = new Role();
+            newRole.setRoleId(snowflake.nextId());
+            newRole.setRole(Role.Type.ROLE_ADMIN.getValue());
+            log.info("已创建 Admin 角色：[ID: {}, 角色: {}]", newRole.getRoleId(), newRole.getRole());
+            return roleRepository.save(newRole);
         });
 
         Optional.ofNullable(roleRepository.findByRole(Role.Type.ROLE_USER.getValue())).orElseGet(() -> {
-            Role r = new Role();
-            r.setRoleId(snowflake.nextId());
-            r.setRole(Role.Type.ROLE_USER.getValue());
-            return roleRepository.save(r);
+            Role newRole = new Role();
+            newRole.setRoleId(snowflake.nextId());
+            newRole.setRole(Role.Type.ROLE_USER.getValue());
+            log.info("已创建 User 角色：[ID: {}, 角色: {}]", newRole.getRoleId(), newRole.getRole());
+            return roleRepository.save(newRole);
         });
 
         Optional.ofNullable(userRepository.findByUserName("admin")).orElseGet(() -> {
-            User u = new User();
-            u.setId(snowflake.nextId());
-            u.setUsername("admin");
-            u.setPassword(passwordEncoder.encode("admin"));
-            u.setSex("男");
-            u.setAge(18);
-            u.setPhone("18867102143");
-            u.setEmail("admin@gmail.com");
-            u.setAvatar("https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img00.png");
-            u.setRole(adminRole);
-            return userRepository.save(u);
+            User newUser = new User();
+            newUser.setId(snowflake.nextId());
+            newUser.setUsername("admin");
+            newUser.setPassword(passwordEncoder.encode("admin"));
+            newUser.setSex("男");
+            newUser.setAge(18);
+            newUser.setPhone("18867102143");
+            newUser.setEmail("admin@gmail.com");
+            newUser.setAvatar("https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img00.png");
+            newUser.setRole(initializeAdminRole);
+            log.info("已创建管理员用户：[ID: {}, 用户名: {}]", newUser.getId(), newUser.getUsername());
+            return userRepository.save(newUser);
         });
     }
 }

@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/v1/admin")
@@ -57,6 +58,19 @@ public class PetController {
     @PutMapping("/pet/{id}")
     public JsonResponse<Pet> updatePet(@PathVariable Long id, @RequestBody PetRequest petRequest) {
         return JsonResponse.success(petService.updatePet(id, petRequest));
+    }
+
+    @DeleteMapping("/pet/{id}")
+    public JsonResponse<?> deletePet(@PathVariable Long id){
+        petRepository.findById(id)
+                .orElseThrow(() -> new ConditionException("宠物不存在"));
+        petRepository.deleteById(id);
+        return JsonResponse.success();
+    }
+
+    @PostMapping("/pet/{id}/uploadAvatar")
+    public JsonResponse<Pet> uploadAvatar(@PathVariable Long id, MultipartFile file) throws Exception {
+        return JsonResponse.success(petService.uploadPetAvatar(id, file));
     }
 
 }

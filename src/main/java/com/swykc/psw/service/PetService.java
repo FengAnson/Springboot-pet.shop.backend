@@ -1,13 +1,16 @@
 package com.swykc.psw.service;
 
 import cn.hutool.core.lang.Snowflake;
+import com.swykc.psw.constant.S3Constants;
 import com.swykc.psw.dto.PetRequest;
 import com.swykc.psw.entity.Pet;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.repositories.PetRepository;
 import com.swykc.psw.repositories.TypeRepository;
+import com.swykc.psw.storage.S3Service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Optional;
 
@@ -19,6 +22,7 @@ public class PetService {
 
     private final Snowflake snowflake;
     private final TypeRepository typeRepository;
+    private final S3Service s3Service;
 
     public Pet createPet(PetRequest petRequest) {
         Optional.ofNullable(petRepository.findByPetName(petRequest.getPetName()))
@@ -53,5 +57,16 @@ public class PetService {
         dbPet.setType(typeRepository.findById(petRequest.getTypeId()).orElseThrow(() -> new ConditionException("当前类型不存在")));
 
         return null;
+    }
+
+    public Pet uploadPetAvatar(Long id, MultipartFile file) throws Exception {
+        Optional.ofNullable(file)
+                .filter(f -> !f.isEmpty())
+                .orElseThrow(() -> new RuntimeException("上传文件不能为空"));
+        Pet dbPet = petRepository.findById(id)
+                .orElseThrow(() -> new ConditionException("宠物不存在"));
+        dbPet.setImage(s3Service.uploadFile(file, S3Constants.PETS_IMAGE_PATH));
+        petRepository.save(dbPet);
+        return dbPet;
     }
 }

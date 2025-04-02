@@ -18,10 +18,10 @@ public class S3Config {
     @Value("${aws.s3.region}")
     private String s3Region;
 
-    @Value("${aws.accessKey}")
+    @Value("${aws.credentials.accessKey}")
     private String awsAccessKey;
 
-    @Value("${aws.secretKey}")
+    @Value("${aws.credentials.secretKey}")
     private String awsSecretKey;
 
     @Bean

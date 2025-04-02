@@ -1,6 +1,7 @@
 package com.swykc.psw.service;
 
 import cn.hutool.core.lang.Snowflake;
+import com.swykc.psw.constant.S3Constants;
 import com.swykc.psw.entity.Role;
 import com.swykc.psw.entity.User;
 import com.swykc.psw.exception.ConditionException;
@@ -68,7 +69,7 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("上传文件不能为空"));
         User dbUser = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("用户不存在"));
-        dbUser.setAvatar(s3Service.uploadFile(file, "/UserAvatars"));
+        dbUser.setAvatar(s3Service.uploadFile(file, S3Constants.USERS_IMAGE_PATH));
         userRepository.save(dbUser);
         return dbUser;
     }
