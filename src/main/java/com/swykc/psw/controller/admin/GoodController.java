@@ -25,11 +25,11 @@ public class GoodController {
 
     @GetMapping("/goodList")
     public JsonResponse<PageVo<Good>> getGoodList(
-            @RequestParam(name = "pageIndex", defaultValue = "0") int pageIndex,
+            @RequestParam(name = "pageNum", defaultValue = "0") int pageNum,
             @RequestParam(name = "pageSize", defaultValue = "6") int pageSize,
             @ModelAttribute Good good) {
 
-        PageRequest pageRequest = PageRequest.of(pageIndex, pageSize);
+        PageRequest pageRequest = PageRequest.of(pageNum, pageSize);
 
         Specification<Good> specification = (root, query, builder) -> {
             Predicate predicate = builder.conjunction();

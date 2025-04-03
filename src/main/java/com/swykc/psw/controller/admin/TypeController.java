@@ -25,10 +25,10 @@ public class TypeController {
 
     @GetMapping("/typeList")
     public JsonResponse<PageVo<Type>> getTypeList(
-            @RequestParam(name = "pageIndex", defaultValue = "0") int pageIndex,
+            @RequestParam(name = "pageNum", defaultValue = "0") int pageNum,
             @RequestParam(name = "pageSize", defaultValue = "6") int pageSize,
             @ModelAttribute Type type ){
-        PageRequest pageRequest = PageRequest.of(pageIndex, pageSize);
+        PageRequest pageRequest = PageRequest.of(pageNum, pageSize);
 
         Specification<Type> specification = (root, query, builder) -> {
             Predicate predicate = builder.conjunction();

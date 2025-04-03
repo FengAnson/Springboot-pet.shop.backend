@@ -33,7 +33,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private static final Set<String> EXCLUDED_PATHS = Set.of(
             "/api/v1/auth/login",
             "/api/v1/auth/register",
-            "/api/v1/key/rsaPublicKey"
+            "/api/v1/key/rsaPublicKey",
+            "/api/v1/chat/**"
     );
 
     @Override

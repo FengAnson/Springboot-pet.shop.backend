@@ -1,5 +1,7 @@
 package com.swykc.psw.entity;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
@@ -16,6 +18,7 @@ public class Good {
 
     @Id
     @Column(name = "good_id", nullable = false)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long goodId;
 
     @Column(name = "good_name", nullable = false)

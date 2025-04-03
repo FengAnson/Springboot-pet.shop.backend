@@ -1,5 +1,7 @@
 package com.swykc.psw.entity;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
@@ -17,6 +19,7 @@ public class Notice {
 
     @Id
     @Column(name = "notice_id", nullable = false)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long noticeId;
 
     @Column(name = "notice_title", nullable = false, unique = true)

@@ -24,10 +24,10 @@ public class UserController {
 
     @GetMapping("/userList")
     public JsonResponse<PageVo<User>> getUserList(
-            @RequestParam(name = "pageIndex", defaultValue = "0") int pageIndex,
+            @RequestParam(name = "pageNum", defaultValue = "0") int pageNum,
             @RequestParam(name = "pageSize", defaultValue = "6") int pageSize,
             @ModelAttribute User user ){
-        PageRequest pageRequest = PageRequest.of(pageIndex, pageSize);
+        PageRequest pageRequest = PageRequest.of(pageNum, pageSize);
 
         Specification<User> specification = (root, query, builder) -> {
             Predicate predicate = builder.conjunction();

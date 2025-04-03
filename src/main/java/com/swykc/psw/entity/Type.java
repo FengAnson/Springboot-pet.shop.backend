@@ -1,10 +1,11 @@
 package com.swykc.psw.entity;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @Entity
 @Table(name = "psw_type")
@@ -15,6 +16,7 @@ public class Type {
 
     @Id
     @Column(name = "type_id", nullable = false)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long typeId;
 
     @Column(name = "type_name", nullable = false, unique = true)

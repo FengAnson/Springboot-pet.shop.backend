@@ -2,6 +2,8 @@ package com.swykc.psw.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
@@ -17,6 +19,7 @@ public class Comment {
 
     @Id
     @Column(name = "comment_id", nullable = false)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long commentId;
 
     @Column(name = "comment", nullable = false)

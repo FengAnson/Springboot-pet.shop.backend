@@ -44,6 +44,7 @@ public class SecurityConfig {
                         "/api/v1/auth/register",
                         "/api/v1/key/rsaPublicKey").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasAnyAuthority(Role.Type.ROLE_ADMIN.getValue())
+                        .requestMatchers("/api/v1/chat/**").hasAnyAuthority(Role.Type.ROLE_ADMIN.getValue())
                         .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider()).addFilterBefore(

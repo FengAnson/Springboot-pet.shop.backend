@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
 @RestController
-@RequestMapping(value = "/api/v1/chatClient",produces = "text/html;charset=UTF-8")
+@RequestMapping(value = "/api/v1/chat",produces = "text/html;charset=UTF-8")
 @RequiredArgsConstructor
 class AiController {
 
@@ -18,7 +18,7 @@ class AiController {
     @Autowired
     private ChatClient chatClient;
 
-    @GetMapping()
+    @GetMapping("/chatClient")
     public Flux<String> chatClient(@RequestParam(value = "message") String message) {
 
         // prompt: 提示词

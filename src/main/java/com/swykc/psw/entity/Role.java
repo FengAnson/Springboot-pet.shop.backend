@@ -2,11 +2,12 @@ package com.swykc.psw.entity;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @Entity
 @Table(name = "psw_role")
@@ -17,6 +18,7 @@ public class Role {
 
     @Id
     @Column(name = "role_id", nullable = false)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long roleId;
 
     @Column(name = "role", nullable = false, unique = true)

@@ -1,6 +1,8 @@
 package com.swykc.psw.entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
@@ -17,6 +19,7 @@ public class Pet {
 
     @Id
     @Column(name = "pet_id", nullable = false)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long petId;
 
     @Column(name = "pet_name", nullable = false, unique = true)

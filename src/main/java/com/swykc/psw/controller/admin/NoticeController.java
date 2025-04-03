@@ -23,10 +23,10 @@ public class NoticeController {
 
     @GetMapping("/noticeList")
     public JsonResponse<PageVo<Notice>> getNoticeList(
-            @RequestParam(name = "pageIndex", defaultValue = "0") int pageIndex,
+            @RequestParam(name = "pageNum", defaultValue = "0") int pageNum,
             @RequestParam(name = "pageSize", defaultValue = "6") int pageSize,
             @ModelAttribute Notice notice ){
-        PageRequest pageRequest = PageRequest.of(pageIndex, pageSize);
+        PageRequest pageRequest = PageRequest.of(pageNum, pageSize);
 
         Specification<Notice> specification = (root, query, builder) -> {
             Predicate predicate = builder.conjunction();
