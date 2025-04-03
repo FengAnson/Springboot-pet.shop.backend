@@ -1,30 +1,30 @@
 INSERT INTO `psw_user` (user_id, username, password, sex, age, phone, avater, email, role_id)
 VALUES ('1', 'zhangsan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 100, 'test_1',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img01.png', 'zhangsan.outlook.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img01.png', 'zhangsan.outlook.com', '1907683631002947584'),
        ('2', 'lisi', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', '200', 'test_2',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img02.png', 'lisi@qq.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img02.png', 'lisi@qq.com', '1907683631002947584'),
        ('3', 'wangwu', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '300', 'test_3',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img03.png', 'wangwu@qq.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img03.png', 'wangwu@qq.com', '1907683631002947584'),
        ('4', 'fanfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', '400', 'test_4',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img04.png', 'fanfei@gmail.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img04.png', 'fanfei@gmail.com', '1907683631002947584'),
        ('5', 'test', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '20', 'test_5',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img05.png', 'null@gmail.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img05.png', 'null@gmail.com', '1907683631002947584'),
        ('6', 'songyifan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '18', '18867102143',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img06.jpg', 'sanwenyukaochi@gmail.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img06.jpg', 'sanwenyukaochi@gmail.com', '1907683631002947584'),
        ('7', 'dongqinfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '19', '18757949251',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img07.jpg', 'dqf287373@163.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img07.jpg', 'dqf287373@163.com', '1907683631002947584'),
        ('8', 'chenjiongda', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '20', '17369643357',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img08.jpg', '1759552959@qq.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img08.jpg', '1759552959@qq.com', '1907683631002947584'),
        ('9', 'huyuheng', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '21', '18368282853',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img09.jpg', '3077640736@qq.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img09.jpg', '3077640736@qq.com', '1907683631002947584'),
        ('10', 'fengyinan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '22', '15068167610',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img10.jpg', 'fengyinan@qq.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img10.jpg', 'fengyinan@qq.com', '1907683631002947584'),
        ('11', 'pengyanjing', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '23', '19518554698',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img11.jpg', 'pengyanjing@qq.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img11.jpg', 'pengyanjing@qq.com', '1907683631002947584'),
        ('12', 'tongyuting', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '24', '13735629254',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img12.jpg', 'tongyuting@qq.com', '1907514905578311680'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img12.jpg', 'tongyuting@qq.com', '1907683631002947584'),
        ('13', 'wujunwei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '20', '13175932851',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img13.jpg', 'wujunwei@qq.com', '1907514905578311680');
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img13.jpg', 'wujunwei@qq.com', '1907683631002947584');
 
 INSERT INTO `psw_type` (type_id, type_name, type_feature)
 VALUES
@@ -60,3 +60,10 @@ VALUES
     ('6', '中级猫砂', '100.00', 3, '高效凝结猫砂，除臭效果佳，适合有较高洁净需求的家庭使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png'),
     ('7', '高级猫砂', '110.00', 3, '顶级无尘猫砂，天然环保，极强的吸附力，确保宠物卫生健康。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png');
 
+INSERT INTO `psw_notice` (notice_id, title, content, notice_date, user_id)
+VALUES
+    (1,'系统维护通知', '系统将于今晚12点进行维护，请各位用户提前保存数据，维护时间约为2小时。', 1732915200000,1907683631401406464),
+    (2,'促销活动通知', '我们将于3月1日开始举行大促销，折扣高达50%，敬请期待！', 1732915200000,1907683631401406464),
+    (3,'假期公告', '春节假期安排：从2月10日至2月17日放假，期间不提供客服支持。', 1732915200000,1907683631401406464),
+    (4,'新功能上线', '我们已经上线了全新的评论功能，用户可以在商品下方留言和评分。', 1732915200000,1907683631401406464),
+    (5,'客服服务时间调整', '为了提升服务质量，客服服务时间调整为每日9:00至18:00，感谢您的理解。', 1732915200000,1907683631401406464);

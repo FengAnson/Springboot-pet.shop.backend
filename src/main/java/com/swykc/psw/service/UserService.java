@@ -36,7 +36,7 @@ public class UserService {
                 .ifPresent(u -> { throw new ConditionException("当前账户已存在");});
 
         User newUser = new User();
-        newUser.setId(snowflake.nextId());
+        newUser.setUserId(snowflake.nextId());
         newUser.setUsername(user.getUsername());
         newUser.setPassword(passwordEncoder.encode("123456"));
         newUser.setSex(user.getSex());

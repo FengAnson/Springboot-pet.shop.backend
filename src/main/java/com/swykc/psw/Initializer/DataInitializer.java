@@ -47,7 +47,7 @@ public class DataInitializer {
 
         Optional.ofNullable(userRepository.findByUserName("admin")).orElseGet(() -> {
             User newUser = new User();
-            newUser.setId(snowflake.nextId());
+            newUser.setUserId(snowflake.nextId());
             newUser.setUsername("admin");
             newUser.setPassword(passwordEncoder.encode("admin"));
             newUser.setSex("男");
@@ -56,7 +56,7 @@ public class DataInitializer {
             newUser.setEmail("admin@gmail.com");
             newUser.setAvatar("https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img00.png");
             newUser.setRole(initializeAdminRole);
-            log.info("已创建管理员用户：[ID: {}, 用户名: {}]", newUser.getId(), newUser.getUsername());
+            log.info("已创建管理员用户：[ID: {}, 用户名: {}]", newUser.getUserId(), newUser.getUsername());
             return userRepository.save(newUser);
         });
     }

@@ -1,9 +1,7 @@
 package com.swykc.psw.controller.admin;
 
 import com.swykc.psw.dto.GoodRequest;
-import com.swykc.psw.dto.PetRequest;
 import com.swykc.psw.entity.Good;
-import com.swykc.psw.entity.Pet;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.http.JsonResponse;
 import com.swykc.psw.model.PageVo;
@@ -71,6 +69,5 @@ public class GoodController {
     public JsonResponse<Good> uploadImage(@PathVariable Long id, MultipartFile file) throws Exception {
         return JsonResponse.success(goodService.uploadGoodImage(id, file));
     }
-
 
 }

@@ -1,0 +1,34 @@
+package com.swykc.psw.service;
+
+import cn.hutool.core.lang.Snowflake;
+import com.swykc.psw.controller.support.UserSupport;
+import com.swykc.psw.entity.Notice;
+import com.swykc.psw.exception.ConditionException;
+import com.swykc.psw.repositories.NoticeRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class NoticeService {
+
+    private final NoticeRepository noticeRepository;
+
+    private final Snowflake snowflake;
+
+    private final UserSupport userSupport;
+
+    public Notice createNotice(Notice notice) {
+        Optional.ofNullable(noticeRepository.findByTitle(notice.getTitle()))
+                .ifPresent(t -> { throw new ConditionException("当前公告已存在");});
+        Notice newNotice = new Notice();
+        newNotice.setNoticeId(snowflake.nextId());
+        newNotice.setTitle(notice.getTitle());
+        newNotice.setContent(notice.getContent());
+        newNotice.setUser(userSupport.getCurrentUser());
+        noticeRepository.save(newNotice);
+        return noticeRepository.findByTitle(newNotice.getTitle());
+    }
+}

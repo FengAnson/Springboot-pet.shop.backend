@@ -1,7 +1,8 @@
 package com.swykc.psw.filter;
 
+import com.swykc.psw.entity.User;
 import com.swykc.psw.handler.AuthenticationErrorHandler;
-import com.swykc.psw.service.AccountService;
+import com.swykc.psw.repositories.UserRepository;
 import com.swykc.psw.util.TokenUtil;
 import io.netty.util.internal.StringUtil;
 import jakarta.servlet.FilterChain;
@@ -10,11 +11,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -27,13 +26,10 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    @Autowired
-    private AccountService accountService;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private AuthenticationErrorHandler authenticationErrorHandler;
+    private final AuthenticationErrorHandler authenticationErrorHandler;
 
-    // 登录和注册时跳过Redis检测
     private static final Set<String> EXCLUDED_PATHS = Set.of(
             "/api/v1/auth/login",
             "/api/v1/auth/register",
@@ -60,14 +56,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try { claims = TokenUtil.verifyToken(jwt);  // 解析JWT
         } catch (Exception e) {
             authenticationErrorHandler.handleAuthenticationError(response, HttpServletResponse.SC_UNAUTHORIZED, "401", "Invalid token format.");
-            return;}
+            return;
+        }
 
         username = claims.get("username").toString();
         if (!StringUtil.isNullOrEmpty(username) && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails = accountService.userDetailsService().loadUserByUsername(username);
+            User dbUser = userRepository.findByUserName(username);
             SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(
-                    userDetails, null, userDetails.getAuthorities()
+                    dbUser, null, dbUser.getAuthorities()
             );
             token.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             securityContext.setAuthentication(token);

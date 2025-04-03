@@ -8,6 +8,7 @@ import com.swykc.psw.repositories.RoleRepository;
 import com.swykc.psw.repositories.UserRepository;
 import com.swykc.psw.util.RSAUtil;
 import com.swykc.psw.util.TokenUtil;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -24,21 +25,23 @@ import java.util.Optional;
 @Service
 public class AccountService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private Snowflake snowflake;
+    private final RoleRepository roleRepository;
 
-    @Autowired
-    @Lazy
-    private PasswordEncoder passwordEncoder;
+    private final Snowflake snowflake;
 
-    @Autowired
-    @Lazy
-    private AuthenticationManager authenticationManager;
-    @Autowired
-    private RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    private final AuthenticationManager authenticationManager;
+
+    public AccountService(UserRepository userRepository, Snowflake snowflake, RoleRepository roleRepository, @Lazy PasswordEncoder passwordEncoder, @Lazy AuthenticationManager authenticationManager) {
+        this.userRepository = userRepository;
+        this.snowflake = snowflake;
+        this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
+    }
 
     public UserDetailsService userDetailsService() {
         return new UserDetailsService() {
@@ -67,7 +70,7 @@ public class AccountService {
                 .map(passwordEncoder::encode)
                 .ifPresent(user::setPassword);
         User u = new User();
-        u.setId(snowflake.nextId());
+        u.setUserId(snowflake.nextId());
         u.setUsername(user.getUsername());
         u.setPassword(user.getPassword());
         u.setSex("");
