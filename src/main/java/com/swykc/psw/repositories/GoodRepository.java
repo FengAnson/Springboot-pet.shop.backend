@@ -9,4 +9,5 @@ import org.springframework.stereotype.Repository;
 public interface GoodRepository extends JpaRepository<Good, Long>, JpaSpecificationExecutor<Good> {
 
     Good findByGoodName(String goodName);
+
 }

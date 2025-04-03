@@ -1,30 +1,30 @@
 INSERT INTO `psw_user` (user_id, username, password, sex, age, phone, avater, email, role_id)
 VALUES ('1', 'zhangsan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 100, 'test_1',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img01.png', 'zhangsan.outlook.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img01.png', 'zhangsan.outlook.com', 1907795549730508800),
        ('2', 'lisi', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', '200', 'test_2',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img02.png', 'lisi@qq.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img02.png', 'lisi@qq.com', 1907795549730508800),
        ('3', 'wangwu', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '300', 'test_3',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img03.png', 'wangwu@qq.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img03.png', 'wangwu@qq.com', 1907795549730508800),
        ('4', 'fanfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', '400', 'test_4',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img04.png', 'fanfei@gmail.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img04.png', 'fanfei@gmail.com', 1907795549730508800),
        ('5', 'test', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '20', 'test_5',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img05.png', 'null@gmail.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img05.png', 'null@gmail.com', 1907795549730508800),
        ('6', 'songyifan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '18', '18867102143',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img06.jpg', 'sanwenyukaochi@gmail.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img06.jpg', 'sanwenyukaochi@gmail.com', 1907795549730508800),
        ('7', 'dongqinfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '19', '18757949251',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img07.jpg', 'dqf287373@163.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img07.jpg', 'dqf287373@163.com', 1907795549730508800),
        ('8', 'chenjiongda', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '20', '17369643357',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img08.jpg', '1759552959@qq.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img08.jpg', '1759552959@qq.com', 1907795549730508800),
        ('9', 'huyuheng', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '21', '18368282853',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img09.jpg', '3077640736@qq.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img09.jpg', '3077640736@qq.com', 1907795549730508800),
        ('10', 'fengyinan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '22', '15068167610',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img10.jpg', 'fengyinan@qq.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img10.jpg', 'fengyinan@qq.com', 1907795549730508800),
        ('11', 'pengyanjing', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '23', '19518554698',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img11.jpg', 'pengyanjing@qq.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img11.jpg', 'pengyanjing@qq.com', 1907795549730508800),
        ('12', 'tongyuting', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '24', '13735629254',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img12.jpg', 'tongyuting@qq.com', '1907683631002947584'),
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img12.jpg', 'tongyuting@qq.com', 1907795549730508800),
        ('13', 'wujunwei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', '20', '13175932851',
-        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img13.jpg', 'wujunwei@qq.com', '1907683631002947584');
+        'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img13.jpg', 'wujunwei@qq.com', 1907795549730508800);
 
 INSERT INTO `psw_type` (type_id, type_name, type_feature)
 VALUES
@@ -60,10 +60,31 @@ VALUES
     ('6', '中级猫砂', '100.00', 3, '高效凝结猫砂，除臭效果佳，适合有较高洁净需求的家庭使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png'),
     ('7', '高级猫砂', '110.00', 3, '顶级无尘猫砂，天然环保，极强的吸附力，确保宠物卫生健康。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png');
 
-INSERT INTO `psw_notice` (notice_id, title, content, notice_date, user_id)
+INSERT INTO `psw_notice` (notice_id, notice_title, notice_content, created_at, create_by)
 VALUES
-    (1,'系统维护通知', '系统将于今晚12点进行维护，请各位用户提前保存数据，维护时间约为2小时。', 1732915200000,1907683631401406464),
-    (2,'促销活动通知', '我们将于3月1日开始举行大促销，折扣高达50%，敬请期待！', 1732915200000,1907683631401406464),
-    (3,'假期公告', '春节假期安排：从2月10日至2月17日放假，期间不提供客服支持。', 1732915200000,1907683631401406464),
-    (4,'新功能上线', '我们已经上线了全新的评论功能，用户可以在商品下方留言和评分。', 1732915200000,1907683631401406464),
-    (5,'客服服务时间调整', '为了提升服务质量，客服服务时间调整为每日9:00至18:00，感谢您的理解。', 1732915200000,1907683631401406464);
+    (1,'系统维护通知', '系统将于今晚12点进行维护，请各位用户提前保存数据，维护时间约为2小时。', 1732915200000,1907795550107996160),
+    (2,'促销活动通知', '我们将于3月1日开始举行大促销，折扣高达50%，敬请期待！', 1732915200000,1907795550107996160),
+    (3,'假期公告', '春节假期安排：从2月10日至2月17日放假，期间不提供客服支持。', 1732915200000,1907795550107996160),
+    (4,'新功能上线', '我们已经上线了全新的评论功能，用户可以在商品下方留言和评分。', 1732915200000,1907795550107996160),
+    (5,'客服服务时间调整', '为了提升服务质量，客服服务时间调整为每日9:00至18:00，感谢您的理解。', 1732915200000,1907795550107996160);
+
+INSERT INTO `psw_comment` (comment_id, pet_id, user_id, comment, created_at)
+VALUES
+    ('1', 1, 6, '这只狗狗非常活泼，喜欢和大家互动！', 1732915200000),
+    ('2', 1, 8, '我家也养了一只，超级聪明！', 1732915200000),
+    ('3', 2, 9, '这只猫咪看起来很优雅，喜欢安静的地方。', 1732915200000),
+    ('4', 2, 1, '猫咪非常粘人，很适合家庭养。', 1732915200000),
+    ('5', 1, 2, '这只狗狗的毛很漂亮，真是太可爱了！', 1732915200000),
+    ('6', 3, 3, '这只兔子真的很温顺，喜欢被摸！', 1732915200000),
+    ('7', 3, 7, '兔子的耳朵超级长，好可爱！', 1732915200000),
+    ('8', 3, 5, '兔子的毛很软，非常适合小孩子陪伴。', 1732915200000),
+    ('9', 3, 6, '这只兔子虽然有点害羞，但非常友善。', 1732915200000);
+
+INSERT INTO `psw_forum` (forum_id, forum_title, forum_content, create_by, forum_image, created_at)
+VALUES
+    ('1', '狗狗耳朵卡棉花', '狗狗耳朵卡棉花太深了以至于自己实在拿不出来，带到宠物医院是王医生帮狗狗拿出来的，因为狗狗太抗拒打了点麻醉，完成后王医生还耐心讲解怎么科学养狗，问了之前有什么不正常的情况，判断出我家狗狗胃不太好，建议少吃肉！总体来说很不错，医院环境很好，助理小哥也很温柔负责！', 6, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img01.jpg', 1732915200000),
+    ('2', '买狗经历', '真的可以说是这家店的忠实粉丝了，狗狗在这儿买，非常健康，现在三岁了，这三年一直在这里做的美容服务，驱虫和疫苗也都是在这里做的。 有一次吃坏了，半夜急诊，医生也非常有耐心。总之在这边就是非常安心', 7, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img02.jpg', 1732915200000),
+    ('3', '狗狗得了皮肤病怎么办', '口服欣宠克，一月一次。面积小的蠕形螨感染可以吃驱虫药。面积大的蠕形螨感染，除了欣宠克杀虫，还要配合使用速诺等抗生素去处理皮肤溃烂带来的细菌感染，或用诗华多可素/康泰乐洗浴治疗细菌感染。', 8, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img03.jpg', 1732915200000),
+    ('4', '宠物营养补充', '宠物的营养非常重要，尤其是小型犬，经常有缺乏某些营养的情况。建议主人们给宠物搭配一些高质量的营养补充剂，尤其是Omega-3和维生素E，可以有效促进宠物的健康。', 9, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img04.jpg', 1732915200000),
+    ('5', '如何挑选健康宠物', '挑选健康的宠物非常重要，首先需要注意的是宠物的眼睛要清亮，毛发是否顺滑且没有脱落，耳朵要干净，没有异味。可以请店主提供宠物的健康证明以及疫苗接种记录。', 10, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img05.jpg', 1732915200000);
+

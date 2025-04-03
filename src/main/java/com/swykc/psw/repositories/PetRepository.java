@@ -12,4 +12,5 @@ import java.util.Optional;
 public interface PetRepository extends JpaRepository<Pet, Long>, JpaSpecificationExecutor<Pet> {
 
     Pet findByPetName(String petName);
+
 }

@@ -1,5 +1,4 @@
-package com.swykc.psw.controller;
-
+package com.swykc.psw.controller.common;
 
 import com.swykc.psw.entity.User;
 import com.swykc.psw.http.JsonResponse;
@@ -10,7 +9,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 
 @RestController
 @RequestMapping("/api/v1/auth")

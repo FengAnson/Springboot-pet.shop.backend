@@ -1,4 +1,4 @@
-package com.swykc.psw.controller;
+package com.swykc.psw.controller.common;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;

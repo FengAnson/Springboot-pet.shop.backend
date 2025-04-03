@@ -11,7 +11,6 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 @EntityListeners(AuditingEntityListener.class)
 @Data
 @Configuration
-@EnableJpaAuditing
 public class Type {
 
     @Id

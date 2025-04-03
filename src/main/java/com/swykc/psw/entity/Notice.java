@@ -19,18 +19,18 @@ public class Notice {
     @Column(name = "notice_id", nullable = false)
     private Long noticeId;
 
-    @Column(name = "title", nullable = false, unique = true)
-    private String title;
+    @Column(name = "notice_title", nullable = false, unique = true)
+    private String noticeTitle;
 
-    @Column(name = "content", nullable = false, unique = true)
-    private String content;
+    @Column(name = "notice_content", nullable = false)
+    private String noticeContent;
 
     @CreatedDate
-    @Column(name = "notice_date", nullable = false, updatable = false)
-    private Long noticeDate;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Long createdAt;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false)
-    private User user;
+    @JoinColumn(name = "create_by", referencedColumnName = "user_id", nullable = false)
+    private User createBy;
 
 }

@@ -30,7 +30,7 @@ public class NoticeController {
 
         Specification<Notice> specification = (root, query, builder) -> {
             Predicate predicate = builder.conjunction();
-            if (notice.getContent() != null) { predicate = builder.and(predicate, builder.like(root.get("content"), "%" + notice.getContent() + "%"));}
+            if (notice.getNoticeContent() != null) { predicate = builder.and(predicate, builder.like(root.get("content"), "%" + notice.getNoticeContent() + "%"));}
             return predicate;
         };
 

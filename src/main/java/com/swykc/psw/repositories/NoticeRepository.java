@@ -8,5 +8,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface NoticeRepository extends JpaRepository<Notice, Long>, JpaSpecificationExecutor<Notice>  {
 
-    Notice findByTitle(String title);
+    Notice findByNoticeTitle(String title);
+
 }

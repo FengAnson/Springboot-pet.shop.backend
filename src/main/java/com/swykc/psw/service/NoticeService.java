@@ -21,14 +21,14 @@ public class NoticeService {
     private final UserSupport userSupport;
 
     public Notice createNotice(Notice notice) {
-        Optional.ofNullable(noticeRepository.findByTitle(notice.getTitle()))
+        Optional.ofNullable(noticeRepository.findByNoticeTitle(notice.getNoticeTitle()))
                 .ifPresent(t -> { throw new ConditionException("当前公告已存在");});
         Notice newNotice = new Notice();
         newNotice.setNoticeId(snowflake.nextId());
-        newNotice.setTitle(notice.getTitle());
-        newNotice.setContent(notice.getContent());
-        newNotice.setUser(userSupport.getCurrentUser());
+        newNotice.setNoticeTitle(notice.getNoticeTitle());
+        newNotice.setNoticeContent(notice.getNoticeContent());
+        newNotice.setCreateBy(userSupport.getCurrentUser());
         noticeRepository.save(newNotice);
-        return noticeRepository.findByTitle(newNotice.getTitle());
+        return noticeRepository.findByNoticeTitle(newNotice.getNoticeTitle());
     }
 }

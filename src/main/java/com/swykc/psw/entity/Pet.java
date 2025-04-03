@@ -1,17 +1,18 @@
 package com.swykc.psw.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+
+import java.util.List;
 
 @Entity
 @Table(name = "psw_pet")
 @EntityListeners(AuditingEntityListener.class)
 @Data
 @Configuration
-@EnableJpaAuditing
 public class Pet {
 
     @Id
@@ -45,5 +46,9 @@ public class Pet {
     @ManyToOne
     @JoinColumn(name = "type_id", referencedColumnName = "type_id", nullable = false)
     private Type type;
+
+    @OneToMany(mappedBy = "pet", fetch = FetchType.EAGER)
+    @JsonManagedReference
+    private List<Comment> comments;
 
 }

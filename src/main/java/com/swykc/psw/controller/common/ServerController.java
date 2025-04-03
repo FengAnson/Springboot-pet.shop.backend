@@ -1,4 +1,4 @@
-package com.swykc.psw.controller;
+package com.swykc.psw.controller.common;
 
 import com.swykc.psw.http.JsonResponse;
 import com.swykc.psw.util.RSAUtil;
