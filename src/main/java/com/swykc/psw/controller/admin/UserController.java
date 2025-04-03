@@ -58,7 +58,7 @@ public class UserController {
     }
 
     @DeleteMapping("/user/{id}")
-    public JsonResponse<?> delUser(@PathVariable Long id){
+    public JsonResponse<?> deleteUser(@PathVariable Long id){
         userRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("账户不存在"));
         userRepository.deleteById(id);

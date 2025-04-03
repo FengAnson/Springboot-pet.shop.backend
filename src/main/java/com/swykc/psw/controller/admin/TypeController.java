@@ -57,7 +57,7 @@ public class TypeController {
     }
 
     @DeleteMapping("/type/{id}")
-    public JsonResponse<?> delType(@PathVariable Long id){
+    public JsonResponse<?> deleteType(@PathVariable Long id){
         typeRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("类型不存在"));
         typeRepository.deleteById(id);

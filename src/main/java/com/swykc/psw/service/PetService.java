@@ -20,8 +20,10 @@ public class PetService {
 
     private final PetRepository petRepository;
 
-    private final Snowflake snowflake;
     private final TypeRepository typeRepository;
+
+    private final Snowflake snowflake;
+
     private final S3Service s3Service;
 
     public Pet createPet(PetRequest petRequest) {
@@ -55,11 +57,11 @@ public class PetService {
         dbPet.setWeight(petRequest.getWeight());
         dbPet.setBirthDate(petRequest.getBirthDate());
         dbPet.setType(typeRepository.findById(petRequest.getTypeId()).orElseThrow(() -> new ConditionException("当前类型不存在")));
-
-        return null;
+        petRepository.save(dbPet);
+        return dbPet;
     }
 
-    public Pet uploadPetAvatar(Long id, MultipartFile file) throws Exception {
+    public Pet uploadPetImage(Long id, MultipartFile file) throws Exception {
         Optional.ofNullable(file)
                 .filter(f -> !f.isEmpty())
                 .orElseThrow(() -> new RuntimeException("上传文件不能为空"));

@@ -49,3 +49,14 @@ VALUES
     ('7', '比格犬', '比格犬，活泼好动，嗅觉灵敏，适合作为宠物或工作犬。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img07.jpg', 2, '三色', '雌性', 15, 1731187200000, 0), -- 2024-11-11
     ('8', '哈士奇', '西伯利亚哈士奇，精力充沛，性格友好，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img08.png', 2, '灰白', '雄性', 25, 1732051200000, 0), -- 2024-11-21
     ('9', '布偶猫', '布偶猫，温顺安静，毛发柔软，适合作为家庭宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img09.png', 1, '蓝白', '雌性', 6, 1732915200000, 0); -- 2024-12-01
+
+INSERT INTO `psw_good` (good_id, good_name, price, stock, description, image)
+VALUES
+    ('1', '猫粮', '23.00', 30, '优质猫粮，富含多种营养成分，适合各年龄段猫咪食用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img01.png'),
+    ('2', '狗粮', '12.00', 17, '营养均衡的狗粮，含有丰富蛋白质和维生素，有助于狗狗健康成长。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img02.png'),
+    ('3', '宠物箱', '10.00', 100, '便携式宠物箱，透气性好，适合宠物出行或短暂寄养使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img03.png'),
+    ('4', '宠物窝', '150.00', 10, '柔软舒适的宠物窝，采用优质材料制作，给宠物提供温暖的休息空间。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img04.png'),
+    ('5', '初级猫砂', '10.00', 30, '经济实惠的猫砂，具有良好的吸水性和除臭效果，适合日常使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png'),
+    ('6', '中级猫砂', '100.00', 3, '高效凝结猫砂，除臭效果佳，适合有较高洁净需求的家庭使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png'),
+    ('7', '高级猫砂', '110.00', 3, '顶级无尘猫砂，天然环保，极强的吸附力，确保宠物卫生健康。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png');
+

@@ -4,6 +4,7 @@ import lombok.Data;
 
 @Data
 public class PetRequest {
+
     String petName;
     String description;
     String color;

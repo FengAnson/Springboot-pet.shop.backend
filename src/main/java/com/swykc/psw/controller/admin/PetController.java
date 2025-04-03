@@ -68,9 +68,9 @@ public class PetController {
         return JsonResponse.success();
     }
 
-    @PostMapping("/pet/{id}/uploadAvatar")
-    public JsonResponse<Pet> uploadAvatar(@PathVariable Long id, MultipartFile file) throws Exception {
-        return JsonResponse.success(petService.uploadPetAvatar(id, file));
+    @PostMapping("/pet/{id}/uploadImage")
+    public JsonResponse<Pet> uploadImage(@PathVariable Long id, MultipartFile file) throws Exception {
+        return JsonResponse.success(petService.uploadPetImage(id, file));
     }
 
 }
