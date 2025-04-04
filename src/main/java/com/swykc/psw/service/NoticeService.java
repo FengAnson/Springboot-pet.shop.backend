@@ -31,4 +31,15 @@ public class NoticeService {
         noticeRepository.save(newNotice);
         return noticeRepository.findByNoticeTitle(newNotice.getNoticeTitle());
     }
+
+    public Notice updateNotice(Long id, Notice notice) {
+        Notice dbNotice = noticeRepository.findById(id)
+                .orElseThrow(() -> new ConditionException("公告不存在"));
+        Optional.ofNullable(noticeRepository.findByNoticeTitle(notice.getNoticeTitle()))
+                .ifPresent(t -> { throw new ConditionException("当前公告已存在");});
+        dbNotice.setNoticeTitle(notice.getNoticeTitle());
+        dbNotice.setNoticeContent(notice.getNoticeContent());
+        noticeRepository.save(dbNotice);
+        return dbNotice;
+    }
 }

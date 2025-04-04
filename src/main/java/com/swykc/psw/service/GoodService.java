@@ -54,7 +54,7 @@ public class GoodService {
     public Good uploadGoodImage(Long id, MultipartFile file) throws Exception {
         Optional.ofNullable(file)
                 .filter(f -> !f.isEmpty())
-                .orElseThrow(() -> new RuntimeException("上传文件不能为空"));
+                .orElseThrow(() -> new ConditionException("上传文件不能为空"));
         Good dbGood = goodRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("商品不存在"));
         dbGood.setImage(s3Service.uploadFile(file, S3Constants.GOODS_IMAGE_PATH));

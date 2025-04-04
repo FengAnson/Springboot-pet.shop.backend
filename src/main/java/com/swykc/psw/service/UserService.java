@@ -51,7 +51,7 @@ public class UserService {
 
     public User updateUser(Long id, User user) {
         User dbUser = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("账户不存在"));
+                .orElseThrow(() -> new ConditionException("账户不存在"));
         Optional.ofNullable(userRepository.findByUserName(user.getUsername()))
                 .ifPresent(u -> { throw new ConditionException("当前账户已存在");});
         dbUser.setUsername(user.getUsername());
@@ -66,9 +66,9 @@ public class UserService {
     public User uploadUserAvatar(Long id, MultipartFile file) throws Exception {
         Optional.ofNullable(file)
                 .filter(f -> !f.isEmpty())
-                .orElseThrow(() -> new RuntimeException("上传文件不能为空"));
+                .orElseThrow(() -> new ConditionException("上传文件不能为空"));
         User dbUser = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("用户不存在"));
+                .orElseThrow(() -> new ConditionException("用户不存在"));
         dbUser.setAvatar(s3Service.uploadFile(file, S3Constants.USERS_IMAGE_PATH));
         userRepository.save(dbUser);
         return dbUser;

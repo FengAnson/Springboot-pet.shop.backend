@@ -49,6 +49,11 @@ public class NoticeController {
         return JsonResponse.success(noticeService.createNotice(notice));
     }
 
+    @PutMapping("/notice/{id}")
+    public JsonResponse<Notice> updateNotice(@PathVariable Long id, @RequestBody Notice notice) {
+        return JsonResponse.success(noticeService.updateNotice(id, notice));
+    }
+
     @DeleteMapping("/notice/{id}")
     public JsonResponse<?> deleteNotice(@PathVariable Long id){
         noticeRepository.findById(id)

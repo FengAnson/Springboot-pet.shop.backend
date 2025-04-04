@@ -49,7 +49,7 @@ public class DataInitializer {
             User newUser = new User();
             newUser.setUserId(snowflake.nextId());
             newUser.setUsername("admin");
-            newUser.setPassword(passwordEncoder.encode("admin"));
+            newUser.setPassword(passwordEncoder.encode("admin123"));
             newUser.setSex("男");
             newUser.setAge(18);
             newUser.setPhone("18867102143");

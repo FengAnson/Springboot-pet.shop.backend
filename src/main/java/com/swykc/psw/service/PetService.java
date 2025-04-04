@@ -64,7 +64,7 @@ public class PetService {
     public Pet uploadPetImage(Long id, MultipartFile file) throws Exception {
         Optional.ofNullable(file)
                 .filter(f -> !f.isEmpty())
-                .orElseThrow(() -> new RuntimeException("上传文件不能为空"));
+                .orElseThrow(() -> new ConditionException("上传文件不能为空"));
         Pet dbPet = petRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("宠物不存在"));
         dbPet.setImage(s3Service.uploadFile(file, S3Constants.PETS_IMAGE_PATH));
