@@ -9,5 +9,6 @@ public interface S3Constants {
     public static final String PETS_IMAGE_PATH = "PetsImage/";
     public static final String GOODS_IMAGE_PATH = "GoodsImage/";
     public static final String USERS_IMAGE_PATH = "UserAvatars/";
+    public static final String FORUMS_IMAGE_PATH = "ForumsImage/";
 
 }

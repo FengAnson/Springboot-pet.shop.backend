@@ -1,5 +1,6 @@
 package com.swykc.psw.controller.admin;
 
+import com.swykc.psw.dto.NoticeRequest;
 import com.swykc.psw.entity.Notice;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.http.JsonResponse;
@@ -30,7 +31,8 @@ public class NoticeController {
 
         Specification<Notice> specification = (root, query, builder) -> {
             Predicate predicate = builder.conjunction();
-            if (notice.getNoticeContent() != null) { predicate = builder.and(predicate, builder.like(root.get("content"), "%" + notice.getNoticeContent() + "%"));}
+            if (notice.getNoticeTitle() != null) { predicate = builder.and(predicate, builder.like(root.get("noticeTitle"), "%" + notice.getNoticeTitle() + "%"));}
+            if (notice.getNoticeContent() != null) { predicate = builder.and(predicate, builder.like(root.get("noticeContent"), "%" + notice.getNoticeContent() + "%"));}
             return predicate;
         };
 
@@ -45,13 +47,13 @@ public class NoticeController {
     }
 
     @PostMapping("/notice")
-    public JsonResponse<Notice> createNotice(@RequestBody Notice notice) {
-        return JsonResponse.success(noticeService.createNotice(notice));
+    public JsonResponse<Notice> createNotice(@RequestBody NoticeRequest noticeRequest) {
+        return JsonResponse.success(noticeService.createNotice(noticeRequest));
     }
 
     @PutMapping("/notice/{id}")
-    public JsonResponse<Notice> updateNotice(@PathVariable Long id, @RequestBody Notice notice) {
-        return JsonResponse.success(noticeService.updateNotice(id, notice));
+    public JsonResponse<Notice> updateNotice(@PathVariable Long id, @RequestBody NoticeRequest noticeRequest) {
+        return JsonResponse.success(noticeService.updateNotice(id, noticeRequest));
     }
 
     @DeleteMapping("/notice/{id}")

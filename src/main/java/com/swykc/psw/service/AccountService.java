@@ -8,8 +8,6 @@ import com.swykc.psw.repositories.RoleRepository;
 import com.swykc.psw.repositories.UserRepository;
 import com.swykc.psw.util.RSAUtil;
 import com.swykc.psw.util.TokenUtil;
-import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -74,7 +72,7 @@ public class AccountService {
         u.setUsername(user.getUsername());
         u.setPassword(user.getPassword());
         u.setSex("");
-        u.setAge(0);
+        u.setAge(18);
         u.setPhone("");
         u.setEmail("");
         u.setAvatar("");

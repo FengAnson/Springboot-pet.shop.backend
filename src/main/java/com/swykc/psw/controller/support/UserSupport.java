@@ -26,16 +26,13 @@ public class UserSupport {
         return (User) principal;
     }
 
-
     public Long getCurrentUserId() {
         return getCurrentUser().getUserId();
     }
 
-
     public String getCurrentUsername() {
         return getCurrentUser().getUsername();
     }
-
 
     public User getCurrentUserOrNull() {
         try {
@@ -45,7 +42,6 @@ public class UserSupport {
         }
     }
 
-
     public boolean hasRole(String role) {
         try {
             return getCurrentUser().getAuthorities().stream()
@@ -54,4 +50,5 @@ public class UserSupport {
             return false;
         }
     }
+
 }

@@ -1,5 +1,6 @@
 package com.swykc.psw.controller.admin;
 
+import com.swykc.psw.dto.TypeRequest;
 import com.swykc.psw.entity.Type;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.http.JsonResponse;
@@ -47,13 +48,13 @@ public class TypeController {
     }
 
     @PostMapping("/type")
-    public JsonResponse<Type> createType(@RequestBody Type type){
-        return JsonResponse.success(typeService.createType(type));
+    public JsonResponse<Type> createType(@RequestBody TypeRequest typeRequest){
+        return JsonResponse.success(typeService.createType(typeRequest));
     }
 
     @PutMapping("/type/{id}")
-    public JsonResponse<Type> updateType(@PathVariable Long id, @RequestBody Type type){
-        return JsonResponse.success(typeService.updateType(id, type));
+    public JsonResponse<Type> updateType(@PathVariable Long id, @RequestBody TypeRequest typeRequest){
+        return JsonResponse.success(typeService.updateType(id, typeRequest));
     }
 
     @DeleteMapping("/type/{id}")

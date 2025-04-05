@@ -13,4 +13,5 @@ public class PetRequest {
     Long birthDate;
 
     Long typeId;
+
 }

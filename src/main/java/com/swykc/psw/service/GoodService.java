@@ -25,7 +25,7 @@ public class GoodService {
 
     public Good createGood(GoodRequest goodRequest) {
         Optional.ofNullable(goodRepository.findByGoodName(goodRequest.getGoodName()))
-                .ifPresent(p -> { throw new ConditionException("当前商品已存在");});
+                .ifPresent(g -> { throw new ConditionException("当前商品已存在");});
         Good newGood = new Good();
         newGood.setGoodId(snowflake.nextId());
         newGood.setGoodName(goodRequest.getGoodName());
@@ -41,7 +41,7 @@ public class GoodService {
         Good dbGood = goodRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("商品不存在"));
         Optional.ofNullable(goodRepository.findByGoodName(goodRequest.getGoodName()))
-                .ifPresent(p -> { throw new ConditionException("当前商品已存在");});
+                .ifPresent(g -> { throw new ConditionException("当前商品已存在");});
         dbGood.setGoodName(goodRequest.getGoodName());
         dbGood.setPrice(goodRequest.getPrice());
         dbGood.setStock(goodRequest.getStock());
@@ -49,7 +49,6 @@ public class GoodService {
         goodRepository.save(dbGood);
         return dbGood;
     }
-
 
     public Good uploadGoodImage(Long id, MultipartFile file) throws Exception {
         Optional.ofNullable(file)
@@ -61,4 +60,5 @@ public class GoodService {
         goodRepository.save(dbGood);
         return dbGood;
     }
+
 }
