@@ -8,12 +8,11 @@ import com.swykc.psw.repositories.RoleRepository;
 import com.swykc.psw.repositories.UserRepository;
 import com.swykc.psw.util.RSAUtil;
 import com.swykc.psw.util.TokenUtil;
+import lombok.SneakyThrows;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -42,18 +41,22 @@ public class AccountService {
     }
 
     public UserDetailsService userDetailsService() {
-        return new UserDetailsService() {
-            @Override
-            public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-                return userRepository.findByUsername(username);
-            }
-        };
+        return userRepository::findByUsername;
     }
 
-    public String generateToken(User user) throws Exception {
-        Optional.ofNullable(authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(user.getUsername(), RSAUtil.decrypt(user.getPassword()))))
-                .orElseThrow(() -> new ConditionException("用户名或密码错误"));
+    @SneakyThrows
+    public String generateToken(User user) {
+        Optional.ofNullable(user.getPassword())
+                .map(password -> {try { return RSAUtil.decrypt(password); } catch (Exception e) { throw new ConditionException("RSA解密失败"); }})
+                .map(username -> Optional.ofNullable(userRepository.findByUserName(user.getUsername())).orElseThrow(() -> new ConditionException("用户不存在")))
+                .map(dbUser -> Optional.ofNullable(userRepository.findByUserName(user.getUsername()))
+                        .map(auth -> auth.getRole().getRole().equals(Role.Type.ROLE_ADMIN.getValue()))
+                        .filter(isAdmin -> isAdmin)
+                        .orElseThrow(() -> new ConditionException("403", "权限不足")))
+                .map(u -> {
+                    try { return authenticationManager.authenticate( new UsernamePasswordAuthenticationToken(user.getUsername(), RSAUtil.decrypt(user.getPassword())));
+                    } catch (Exception e) { throw new ConditionException("用户名或密码错误"); }
+                });
         User dbUser = userRepository.findByUserName(user.getUsername());
         return TokenUtil.generateToken(Map.of(
                 "username", dbUser.getUsername()

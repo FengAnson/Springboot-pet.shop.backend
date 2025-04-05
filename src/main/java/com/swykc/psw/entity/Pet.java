@@ -46,7 +46,7 @@ public class Pet {
     @Column(name = "sale_status", nullable = false)
     private Boolean saleStatus;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "type_id", referencedColumnName = "type_id", nullable = false)
     private Type type;
 

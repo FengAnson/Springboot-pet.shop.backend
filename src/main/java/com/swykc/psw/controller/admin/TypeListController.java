@@ -1,6 +1,6 @@
 package com.swykc.psw.controller.admin;
 
-import com.swykc.psw.dto.TypeRequest;
+import com.swykc.psw.dto.Request.TypeRequest;
 import com.swykc.psw.entity.Type;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.http.JsonResponse;
@@ -18,7 +18,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/admin")
 @RequiredArgsConstructor
-public class TypeController {
+public class TypeListController {
 
     private final TypeRepository typeRepository;
 

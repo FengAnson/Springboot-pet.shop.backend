@@ -1,6 +1,6 @@
 package com.swykc.psw.controller.admin;
 
-import com.swykc.psw.dto.ForumRequest;
+import com.swykc.psw.dto.Request.ForumRequest;
 import com.swykc.psw.entity.Forum;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.http.JsonResponse;
@@ -9,6 +9,7 @@ import com.swykc.psw.repositories.ForumRepository;
 import com.swykc.psw.service.ForumService;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/v1/admin")
 @RequiredArgsConstructor
-public class ForumController {
+public class ForumListController {
 
     private final ForumRepository forumRepository;
 
@@ -67,7 +68,8 @@ public class ForumController {
     }
 
     @PostMapping("/forum/{id}/uploadImage")
-    public JsonResponse<Forum> uploadImage(@PathVariable Long id, MultipartFile file) throws Exception {
+    @SneakyThrows
+    public JsonResponse<Forum> uploadImage(@PathVariable Long id, MultipartFile file) {
         return JsonResponse.success(forumService.uploadForumImage(id, file));
     }
 

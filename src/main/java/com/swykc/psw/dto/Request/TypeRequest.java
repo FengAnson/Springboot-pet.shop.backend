@@ -1,4 +1,4 @@
-package com.swykc.psw.dto;
+package com.swykc.psw.dto.Request;
 
 import lombok.Data;
 

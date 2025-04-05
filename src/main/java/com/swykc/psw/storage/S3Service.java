@@ -3,6 +3,7 @@ package com.swykc.psw.storage;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.model.GeneratePresignedUrlRequest;
 import com.amazonaws.services.s3.model.ObjectMetadata;
+import lombok.SneakyThrows;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,7 +26,8 @@ public class S3Service {
     @Value("${aws.r2.endpointUrl}")
     private String awsR2Url;
 
-    public String uploadFile(MultipartFile file, String url) throws Exception {
+    @SneakyThrows
+    public String uploadFile(MultipartFile file, String url) {
         // 获取文件的原始名称
         String originalFilename = file.getOriginalFilename();
         int index = originalFilename.lastIndexOf(".");

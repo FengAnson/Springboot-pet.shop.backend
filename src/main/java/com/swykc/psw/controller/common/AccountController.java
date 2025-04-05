@@ -4,7 +4,7 @@ import com.swykc.psw.entity.User;
 import com.swykc.psw.http.JsonResponse;
 import com.swykc.psw.service.AccountService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.SneakyThrows;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,11 +15,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AccountController {
 
-    @Autowired
-    private AccountService accountService;
+    private final AccountService accountService;
 
     @PostMapping("/login")
-    private JsonResponse<String> signUp(@RequestBody User user) throws Exception {
+    @SneakyThrows
+    private JsonResponse<String> signUp(@RequestBody User user) {
         String token = accountService.generateToken(user);
         return JsonResponse.success(token);
     }

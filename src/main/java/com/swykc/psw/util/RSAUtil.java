@@ -1,5 +1,6 @@
 package com.swykc.psw.util;
 
+import lombok.SneakyThrows;
 import org.apache.commons.codec.binary.Base64;
 
 import javax.crypto.Cipher;
@@ -28,13 +29,15 @@ public class RSAUtil {
 		return PUBLIC_KEY;
 	}
 
-	public static RSAPublicKey getPublicKey() throws Exception {
+	@SneakyThrows
+	public static RSAPublicKey getPublicKey() {
 		byte[] decoded = Base64.decodeBase64(PUBLIC_KEY);
 		return (RSAPublicKey) KeyFactory.getInstance("RSA")
 				.generatePublic(new X509EncodedKeySpec(decoded));
 	}
 
-	public static RSAPrivateKey getPrivateKey() throws Exception {
+	@SneakyThrows
+	public static RSAPrivateKey getPrivateKey() {
 		byte[] decoded = Base64.decodeBase64(PRIVATE_KEY);
 		return (RSAPrivateKey) KeyFactory.getInstance("RSA")
 				.generatePrivate(new PKCS8EncodedKeySpec(decoded));
@@ -51,7 +54,8 @@ public class RSAUtil {
 		return new RSAKey(privateKey, privateKeyString, publicKey, publicKeyString);
 	}
 
-	public static String encrypt(String source) throws Exception {
+	@SneakyThrows
+	public static String encrypt(String source) {
 		byte[] decoded = Base64.decodeBase64(PUBLIC_KEY);
 		RSAPublicKey rsaPublicKey = (RSAPublicKey) KeyFactory.getInstance("RSA")
 				.generatePublic(new X509EncodedKeySpec(decoded));
@@ -60,7 +64,8 @@ public class RSAUtil {
 		return Base64.encodeBase64String(cipher.doFinal(source.getBytes(StandardCharsets.UTF_8)));
 	}
 
-	public static Cipher getCipher() throws Exception {
+	@SneakyThrows
+	public static Cipher getCipher() {
 		byte[] decoded = Base64.decodeBase64(PRIVATE_KEY);
 		RSAPrivateKey rsaPrivateKey = (RSAPrivateKey) KeyFactory.getInstance("RSA")
 				.generatePrivate(new PKCS8EncodedKeySpec(decoded));
@@ -69,7 +74,8 @@ public class RSAUtil {
 		return cipher;
 	}
 
-	public static String decrypt(String text) throws Exception {
+	@SneakyThrows
+	public static String decrypt(String text) {
 		Cipher cipher = getCipher();
 		byte[] inputByte = Base64.decodeBase64(text.getBytes(StandardCharsets.UTF_8));
 		return new String(cipher.doFinal(inputByte));

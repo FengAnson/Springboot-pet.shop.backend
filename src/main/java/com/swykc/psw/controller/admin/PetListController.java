@@ -1,6 +1,6 @@
 package com.swykc.psw.controller.admin;
 
-import com.swykc.psw.dto.PetRequest;
+import com.swykc.psw.dto.Request.PetRequest;
 import com.swykc.psw.entity.Pet;
 import com.swykc.psw.entity.Type;
 import com.swykc.psw.exception.ConditionException;
@@ -10,6 +10,7 @@ import com.swykc.psw.repositories.PetRepository;
 import com.swykc.psw.service.PetService;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/v1/admin")
 @RequiredArgsConstructor
-public class PetController {
+public class PetListController {
 
     private final PetRepository petRepository;
 
@@ -69,7 +70,8 @@ public class PetController {
     }
 
     @PostMapping("/pet/{id}/uploadImage")
-    public JsonResponse<Pet> uploadImage(@PathVariable Long id, MultipartFile file) throws Exception {
+    @SneakyThrows
+    public JsonResponse<Pet> uploadImage(@PathVariable Long id, MultipartFile file) {
         return JsonResponse.success(petService.uploadPetImage(id, file));
     }
 

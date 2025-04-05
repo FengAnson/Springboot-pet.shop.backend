@@ -8,6 +8,7 @@ import com.swykc.psw.repositories.UserRepository;
 import com.swykc.psw.service.UserService;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/v1/admin")
 @RequiredArgsConstructor
-public class UserController {
+public class UserListController {
 
     private final UserRepository userRepository;
 
@@ -66,7 +67,8 @@ public class UserController {
     }
 
     @PostMapping("/user/{id}/uploadAvatar")
-    public JsonResponse<User> uploadUserAvatar(@PathVariable Long id, MultipartFile file) throws Exception {
+    @SneakyThrows
+    public JsonResponse<User> uploadUserAvatar(@PathVariable Long id, MultipartFile file) {
         return JsonResponse.success(userService.uploadUserAvatar(id, file));
     }
 

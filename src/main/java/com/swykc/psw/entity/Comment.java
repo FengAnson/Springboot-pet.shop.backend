@@ -25,15 +25,13 @@ public class Comment {
     @Column(name = "comment", nullable = false)
     private String comment;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "user_id", referencedColumnName = "user_id", nullable = false)
-    @JsonIgnoreProperties({"password","sex","age","phone","email","role","enabled","authorities","accountNonLocked","accountNonExpired","credentialsNonExpired"})
     private User user;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "pet_id", referencedColumnName = "pet_id", nullable = false)
     @JsonIgnore()
-    @JsonIgnoreProperties({"comments"})
     private Pet pet;
 
     @CreatedDate

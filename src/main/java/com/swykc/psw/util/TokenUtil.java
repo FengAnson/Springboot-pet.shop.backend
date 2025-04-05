@@ -6,6 +6,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.swykc.psw.exception.ConditionException;
+import lombok.SneakyThrows;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -15,7 +16,8 @@ public class TokenUtil {
 
     private static final String ISSUER = "签发者：三文鱼烤翅";
 
-    public static String generateToken(Map<String, Object> claims) throws Exception{
+    @SneakyThrows
+    public static String generateToken(Map<String, Object> claims) {
         Algorithm algorithm = Algorithm.RSA256(RSAUtil.getPublicKey(), RSAUtil.getPrivateKey());
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(new Date());

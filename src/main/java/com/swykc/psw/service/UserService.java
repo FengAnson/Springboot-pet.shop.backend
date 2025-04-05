@@ -9,6 +9,7 @@ import com.swykc.psw.repositories.RoleRepository;
 import com.swykc.psw.repositories.UserRepository;
 import com.swykc.psw.storage.S3Service;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -63,7 +64,8 @@ public class UserService {
         return dbUser;
     }
 
-    public User uploadUserAvatar(Long id, MultipartFile file) throws Exception {
+    @SneakyThrows
+    public User uploadUserAvatar(Long id, MultipartFile file) {
         Optional.ofNullable(file)
                 .filter(f -> !f.isEmpty())
                 .orElseThrow(() -> new ConditionException("上传文件不能为空"));

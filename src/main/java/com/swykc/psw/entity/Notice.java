@@ -32,7 +32,7 @@ public class Notice {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Long createdAt;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "create_by", referencedColumnName = "user_id", nullable = false)
     private User createBy;
 

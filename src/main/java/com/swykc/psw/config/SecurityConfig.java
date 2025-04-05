@@ -7,6 +7,7 @@ import com.swykc.psw.http.JsonResponse;
 import com.swykc.psw.service.AccountService;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,7 +28,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
-@EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true, prePostEnabled = true)
+@EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
 public class SecurityConfig {
 
     @Autowired
@@ -37,15 +38,30 @@ public class SecurityConfig {
     private AccountService accountService;
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    @SneakyThrows
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http.csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(request -> request.requestMatchers(
-                        "/api/v1/auth/login",
-                        "/api/v1/auth/register",
-                        "/api/v1/key/rsaPublicKey",
-                        "/api/v1/chat/**").permitAll()
-                        .requestMatchers("/api/v1/admin/**").hasAnyAuthority(Role.Type.ROLE_ADMIN.getValue())
-                        .anyRequest().authenticated())
+                .authorizeHttpRequests(request -> request
+                        .requestMatchers(
+                            "/api/v1/auth/login",
+                            "/api/v1/auth/register",
+                            "/api/v1/key/rsaPublicKey",
+                            "/api/v1/chat/**"
+                        )
+                        .permitAll()
+
+                        .requestMatchers("/api/v1/admin/**")
+                            .hasAnyAuthority(Role.Type.ROLE_ADMIN.getValue())
+
+//                        .requestMatchers("/api/v1/user/**")
+//                            .hasAnyAuthority(
+//                                    Role.Type.ROLE_ADMIN.getValue(),
+//                                    Role.Type.ROLE_USER.getValue()
+//                            )
+
+                        .anyRequest()
+                            .authenticated()
+                )
                 .sessionManagement(manager -> manager.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider()).addFilterBefore(
                         jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class
@@ -83,8 +99,8 @@ public class SecurityConfig {
 
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
-            throws Exception {
+    @SneakyThrows
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) {
         return config.getAuthenticationManager();
     }
 }

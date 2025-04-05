@@ -1,7 +1,7 @@
 package com.swykc.psw.service;
 
 import cn.hutool.core.lang.Snowflake;
-import com.swykc.psw.dto.TypeRequest;
+import com.swykc.psw.dto.Request.TypeRequest;
 import com.swykc.psw.entity.Type;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.repositories.TypeRepository;

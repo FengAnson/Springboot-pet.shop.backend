@@ -2,7 +2,7 @@ package com.swykc.psw.service;
 
 import cn.hutool.core.lang.Snowflake;
 import com.swykc.psw.controller.support.UserSupport;
-import com.swykc.psw.dto.NoticeRequest;
+import com.swykc.psw.dto.Request.NoticeRequest;
 import com.swykc.psw.entity.Notice;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.repositories.NoticeRepository;

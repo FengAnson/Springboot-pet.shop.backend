@@ -1,5 +1,5 @@
 INSERT INTO `psw_user` (user_id, username, password, sex, age, phone, avater, email, role_id)
-VALUES ('1', 'zhangsan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 100, 'test_1', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img01.png', 'zhangsan.outlook.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+VALUES ('1', 'zhangsan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 100, 'test_1', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img01.png', 'zhangsan@outlook.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
        ('2', 'lisi', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', 200, 'test_2', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img02.png', 'lisi@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
        ('3', 'wangwu', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 300, 'test_3', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img03.png', 'wangwu@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
        ('4', 'fanfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', 400, 'test_4', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img04.png', 'fanfei@gmail.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
@@ -36,8 +36,11 @@ VALUES
     ('6', '牧羊犬', '德国牧羊犬，聪明忠诚，适应性强，适合作为工作犬或宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img06.jpg', 2, '黑棕', '雄性', 30, 1730323200000, 0), -- 2024-11-01
     ('7', '比格犬', '比格犬，活泼好动，嗅觉灵敏，适合作为宠物或工作犬。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img07.jpg', 2, '三色', '雌性', 15, 1731187200000, 0), -- 2024-11-11
     ('8', '哈士奇', '西伯利亚哈士奇，精力充沛，性格友好，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img08.png', 2, '灰白', '雄性', 25, 1732051200000, 0), -- 2024-11-21
-    ('9', '布偶猫', '布偶猫，温顺安静，毛发柔软，适合作为家庭宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img09.png', 1, '蓝白', '雌性', 6, 1732915200000, 0); -- 2024-12-01
-
+    ('9', '布偶猫', '布偶猫，温顺安静，毛发柔软，适合作为家庭宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img09.png', 1, '蓝白', '雌性', 6, 1732915200000, 0), -- 2024-12-01
+    ('10', '孔雀鱼', '孔雀鱼，色彩艳丽，体型小巧，性情温和，适合水族爱好者饲养。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img10.png', 5, '彩虹色', '雄性', 0.02, 1733779200000, 0), -- 2024-12-11
+    ('11', '玉米蛇', '玉米蛇，无毒，性格温顺，体色多变，是爬宠爱好者的理想选择。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img11.png', 6, '橙红', '雌性', 0.5, 1734643200000, 0), -- 2024-12-21
+    ('12', '独角仙', '独角仙，体型强壮，角状突出，活泼好动，适合昆虫爱好者收藏。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img12.png', 7, '黑色', '雄性', 0.05, 1735507200000, 0), -- 2024-12-31
+    ('13', '罗博罗夫斯基仓鼠', '罗博罗夫斯基仓鼠，体型迷你，动作敏捷，性格活泼，适合小型宠物爱好者。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img13.png', 8, '棕灰', '雌性', 0.03, 1736371200000, 0); -- 2025-01-10
 
 INSERT INTO `psw_good` (good_id, good_name, price, stock, description, image)
 VALUES

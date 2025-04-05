@@ -1,6 +1,6 @@
 package com.swykc.psw.controller.admin;
 
-import com.swykc.psw.dto.NoticeRequest;
+import com.swykc.psw.dto.Request.NoticeRequest;
 import com.swykc.psw.entity.Notice;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.http.JsonResponse;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/admin")
 @RequiredArgsConstructor
-public class NoticeController {
+public class NoticeListController {
 
     private final NoticeRepository noticeRepository;
 

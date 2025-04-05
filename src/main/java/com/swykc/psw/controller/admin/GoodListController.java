@@ -1,6 +1,6 @@
 package com.swykc.psw.controller.admin;
 
-import com.swykc.psw.dto.GoodRequest;
+import com.swykc.psw.dto.Request.GoodRequest;
 import com.swykc.psw.entity.Good;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.http.JsonResponse;
@@ -9,6 +9,7 @@ import com.swykc.psw.repositories.GoodRepository;
 import com.swykc.psw.service.GoodService;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/v1/admin")
 @RequiredArgsConstructor
-public class GoodController {
+public class GoodListController {
 
     private final GoodRepository goodRepository;
 
@@ -66,7 +67,8 @@ public class GoodController {
     }
 
     @PostMapping("/good/{id}/uploadImage")
-    public JsonResponse<Good> uploadImage(@PathVariable Long id, MultipartFile file) throws Exception {
+    @SneakyThrows
+    public JsonResponse<Good> uploadImage(@PathVariable Long id, MultipartFile file) {
         return JsonResponse.success(goodService.uploadGoodImage(id, file));
     }
 

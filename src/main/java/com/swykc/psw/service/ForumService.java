@@ -3,12 +3,13 @@ package com.swykc.psw.service;
 import cn.hutool.core.lang.Snowflake;
 import com.swykc.psw.constant.S3Constants;
 import com.swykc.psw.controller.support.UserSupport;
-import com.swykc.psw.dto.ForumRequest;
+import com.swykc.psw.dto.Request.ForumRequest;
 import com.swykc.psw.entity.Forum;
 import com.swykc.psw.exception.ConditionException;
 import com.swykc.psw.repositories.ForumRepository;
 import com.swykc.psw.storage.S3Service;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -49,8 +50,8 @@ public class ForumService {
         forumRepository.save(dbForum);
         return dbForum;
     }
-
-    public Forum uploadForumImage(Long id, MultipartFile file) throws Exception {
+    @SneakyThrows
+    public Forum uploadForumImage(Long id, MultipartFile file) {
         Optional.ofNullable(file)
                 .filter(f -> !f.isEmpty())
                 .orElseThrow(() -> new ConditionException("上传文件不能为空"));
