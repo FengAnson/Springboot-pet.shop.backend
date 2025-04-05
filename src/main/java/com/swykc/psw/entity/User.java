@@ -40,7 +40,7 @@ public class User implements UserDetails {
     @Column(name = "phone", nullable = false)
     private String phone;
 
-    @Column(name = "avater", nullable = false)
+    @Column(name = "avatar", nullable = false)
     private String avatar;
 
     @Column(name = "email", nullable = false)

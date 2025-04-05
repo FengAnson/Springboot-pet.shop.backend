@@ -9,6 +9,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -39,7 +40,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     );
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+    protected void doFilterInternal(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain)
             throws ServletException, IOException {
         if (EXCLUDED_PATHS.contains(request.getRequestURI())) {
             filterChain.doFilter(request, response);
@@ -49,7 +50,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         final String jwt;
         final String username;
         if (StringUtil.isNullOrEmpty(authHeader) || !StringUtils.startsWith(authHeader, "Bearer ")) {
-            authenticationErrorHandler.handleAuthenticationError(response, HttpServletResponse.SC_UNAUTHORIZED, "401", "Token is missing or does not start with 'Bearer'");
+            authenticationErrorHandler.handleAuthenticationError(response, HttpServletResponse.SC_UNAUTHORIZED, "401", "令牌缺失或开头不是 'Bearer'");
             return;
         }
         jwt = authHeader.substring(7);
@@ -57,7 +58,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try { claims = TokenUtil.verifyToken(jwt);  // 解析JWT
         } catch (Exception e) {
-            authenticationErrorHandler.handleAuthenticationError(response, HttpServletResponse.SC_UNAUTHORIZED, "401", "Invalid token format.");
+            authenticationErrorHandler.handleAuthenticationError(response, HttpServletResponse.SC_UNAUTHORIZED, "401", "令牌格式无效");
             return;
         }
 

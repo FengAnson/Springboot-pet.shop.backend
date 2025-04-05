@@ -1,8 +1,11 @@
 package com.swykc.psw.util;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.SneakyThrows;
 import org.apache.commons.codec.binary.Base64;
-
+import org.springframework.stereotype.Component;
 import javax.crypto.Cipher;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
@@ -11,22 +14,26 @@ import java.security.interfaces.RSAPublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 
-/**
- * RSA加密
- * 非对称加密，有公钥和私钥之分，公钥用于数据加密，私钥用于数据解密。加密结果可逆
- * 公钥一般提供给外部进行使用，私钥需要放置在服务器端保证安全性。
- * 特点：加密安全性很高，但是加密速度较慢
- *
- */
+@Component
 public class RSAUtil {
 
-	private static final String PUBLIC_KEY = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCQk33iNdA8Iey7J6XrBsidqn6u8EDLWPHsfEUgLQ3qiTikhPKDTzZkpAfU/O0x6NvSKa7Dp0+uqWT3vnW1De0+3u8mCYdVfOdH94VG4xg5U5UrRJei8HhPiXuvKQ+6NBtebCCW5adZ4pBgOiU14cJLhVmm+dYiLo3IDD5LqrlomQIDAQAB";
+	private static String PUBLIC_KEY = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCPqKd5d2yGsdFO0g3tcz6QJofOLKLf/UNZb7KJbituz1KkjEx54/gDG9kzOZ7BKOkYW1Yx3dQJR/2Lw9iPMIFJatrYXe68raUBu71am46aVvgMVIjrTOUf8/KX3Oh3UqKppieXR7z2ET+39SujzMpooSukWs07zUi4Fzu9SDW0KwIDAQAB";
+	private static String PRIVATE_KEY = "MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAI+op3l3bIax0U7SDe1zPpAmh84sot/9Q1lvsoluK27PUqSMTHnj+AMb2TM5nsEo6RhbVjHd1AlH/YvD2I8wgUlq2thd7rytpQG7vVqbjppW+AxUiOtM5R/z8pfc6HdSoqmmJ5dHvPYRP7f1K6PMymihK6RazTvNSLgXO71INbQrAgMBAAECgYBD5ZvF0nZGEPvSi3/OpsW+fp94B+uw/rParOqOfrXjaPRv1el9QIwi+AIHbmfEdm/4tY5/Ag9plY9Vg+ox/uRTU5Tg7NJqEK4fW2NjuJQOAO6iOEKiOtcT78OAuIpUf2IC+WVEUoMM/nh8M4W6qj4aNUzgSvjwG7UoooOJbw6diQJBAJnysewtZS2PO1Nt08mx2Fbc9UQ7WzSoY5WdFuD5XXyXozaDdG2L9ekXDwwQcl9+ZwrNg0guVmRYAd/nOtsfR2kCQQDu49tFBvH9kaT0kUXRH94pvSq8JKGXc5y6T14IGoQUQ9fW7eXzSvgA3zmeuAm3+MvEc63WRdusNsyTRnnmb6BzAkAJU1xX1EAmzGBpo2OK+k0CpgvtgDL8M58ktwllw3VYUM9ARCJPaIUTA6STtINZKY0QaHalbrkpBvPGHnnAQFrRAkAEF+1y8lqFMNC1zCN5IOWqq24nCS2nrbh6zM9cri+jNUJmkW8GSzuSsECJgrfP6jh7pkvNRycrfUjmISgHldQXAkB5LmfquwdX21jc+TVtZgbpoIoz+md0XmAHUuUPeq00dzPXvGDi0THDisauDakNRNLuC2AAwb7SkwmYErDiq62A";
 
-	private static final String PRIVATE_KEY = "MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBAJCTfeI10Dwh7LsnpesGyJ2qfq7wQMtY8ex8RSAtDeqJOKSE8oNPNmSkB9T87THo29IprsOnT66pZPe+dbUN7T7e7yYJh1V850f3hUbjGDlTlStEl6LweE+Je68pD7o0G15sIJblp1nikGA6JTXhwkuFWab51iIujcgMPkuquWiZAgMBAAECgYA1UT9mciQWWQh9yNRmhXzssFjB2TZ8B5RIe1fe0t7D9NEf0yvAgzDzEo8U3CX5dv/CVL7vxr8bEbt7phCwsa8hJiLEOr7hLZaJzXVTbvfqb91oCZGNkqDQ3NJfGBMVgUmltEYF2Bbk3U0NDyat+Gu54tRd2OH+adJYKsD0XYeDBQJBAN5FE8E04A4FA1q8mQbVTSVJDYIEJwOrdC0r3iZ7za5CyXGk+br8pFalRePFaksRGdN32+mYhDKVNrNHspAObVMCQQCmhBsD+xiWrmpnrzeIfCW1cX8qRC3/RMkq0ACw3l6YedNFdN2Tb5WsRHmcbCI9y8mfLHiG/X1R+zHZKG67EKjjAkAmvAkGSY2mQ89i160fWLq5/bIh71FRPWbgnF15fWfJr4/lgyeWI4MMKn80g2nTrSZACQpE+jRHkGNY+OywWCNLAkEAli5nvztkfeJpDYK2b16pE/B9ZL2BTs3XMcnQFbU5VAPsTKSOgz8MmwZXOIE+kMWP3wPY4McXlC0eVGFnHUh1SQJAeAl3RPk+XbZDMYfPkStRJwocG9Ap+88mwTgR1I7uPzZ1aM84/WsQskiVMXv2SZLmMWvYtnhIKosL6IACp2AcDA==";
-
-
-	public static String getPublicKeyStr(){
+	public static String getPublicKeyStr() {
 		return PUBLIC_KEY;
+	}
+
+	public static void setPublicKey(String publicKey) {
+		PUBLIC_KEY = publicKey;
+	}
+
+	public static String getPrivateKeyStr() {
+		return PRIVATE_KEY;
+	}
+
+	public static void setPrivateKey(String privateKey) {
+		PRIVATE_KEY = privateKey;
 	}
 
 	@SneakyThrows
@@ -42,7 +49,7 @@ public class RSAUtil {
 		return (RSAPrivateKey) KeyFactory.getInstance("RSA")
 				.generatePrivate(new PKCS8EncodedKeySpec(decoded));
 	}
-	
+
 	public static RSAKey generateKeyPair() throws NoSuchAlgorithmException {
 		KeyPairGenerator keyPairGen = KeyPairGenerator.getInstance("RSA");
 		keyPairGen.initialize(1024, new SecureRandom());
@@ -80,50 +87,16 @@ public class RSAUtil {
 		byte[] inputByte = Base64.decodeBase64(text.getBytes(StandardCharsets.UTF_8));
 		return new String(cipher.doFinal(inputByte));
 	}
-	
+
+	@Data
+	@AllArgsConstructor
+	@NoArgsConstructor
 	public static class RSAKey {
-		  private RSAPrivateKey privateKey;
-		  private String privateKeyString;
-		  private RSAPublicKey publicKey;
-		  public String publicKeyString;
 
-		  public RSAKey(RSAPrivateKey privateKey, String privateKeyString, RSAPublicKey publicKey, String publicKeyString) {
-		    this.privateKey = privateKey;
-		    this.privateKeyString = privateKeyString;
-		    this.publicKey = publicKey;
-		    this.publicKeyString = publicKeyString;
-		  }
+		private RSAPrivateKey privateKey;
+		private String privateKeyString;
+		private RSAPublicKey publicKey;
+		public String publicKeyString;
 
-		  public RSAPrivateKey getPrivateKey() {
-		    return this.privateKey;
-		  }
-
-		  public void setPrivateKey(RSAPrivateKey privateKey) {
-		    this.privateKey = privateKey;
-		  }
-
-		  public String getPrivateKeyString() {
-		    return this.privateKeyString;
-		  }
-
-		  public void setPrivateKeyString(String privateKeyString) {
-		    this.privateKeyString = privateKeyString;
-		  }
-
-		  public RSAPublicKey getPublicKey() {
-		    return this.publicKey;
-		  }
-
-		  public void setPublicKey(RSAPublicKey publicKey) {
-		    this.publicKey = publicKey;
-		  }
-
-		  public String getPublicKeyString() {
-		    return this.publicKeyString;
-		  }
-
-		  public void setPublicKeyString(String publicKeyString) {
-		    this.publicKeyString = publicKeyString;
-		  }
-		}
+	}
 }
