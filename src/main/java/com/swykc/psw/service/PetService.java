@@ -2,9 +2,13 @@ package com.swykc.psw.service;
 
 import cn.hutool.core.lang.Snowflake;
 import com.swykc.psw.constant.S3Constants;
+import com.swykc.psw.controller.support.UserSupport;
+import com.swykc.psw.dto.Request.CommentRequest;
 import com.swykc.psw.dto.Request.PetRequest;
+import com.swykc.psw.entity.Comment;
 import com.swykc.psw.entity.Pet;
 import com.swykc.psw.exception.ConditionException;
+import com.swykc.psw.repositories.CommentRepository;
 import com.swykc.psw.repositories.PetRepository;
 import com.swykc.psw.repositories.TypeRepository;
 import com.swykc.psw.storage.S3Service;
@@ -13,6 +17,7 @@ import lombok.SneakyThrows;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.ArrayList;
 import java.util.Optional;
 
 @Service
@@ -23,9 +28,12 @@ public class PetService {
 
     private final TypeRepository typeRepository;
 
+    private final CommentRepository commentRepository;
+
     private final Snowflake snowflake;
 
     private final S3Service s3Service;
+    private final UserSupport userSupport;
 
     public Pet createPet(PetRequest petRequest) {
         Optional.ofNullable(petRepository.findByPetName(petRequest.getPetName()))
@@ -44,7 +52,6 @@ public class PetService {
         petRepository.save(newPet);
         return newPet;
     }
-
 
     public Pet updatePet(Long id, PetRequest petRequest) {
         Pet dbPet = petRepository.findById(id)
@@ -73,4 +80,19 @@ public class PetService {
         petRepository.save(dbPet);
         return dbPet;
     }
+
+    public Pet createComment(Long id, CommentRequest commentRequest) {
+        Pet dbPet = petRepository.findById(id)
+                .orElseThrow(() -> new ConditionException("宠物不存在"));
+        Comment newComment = new Comment();
+        newComment.setCommentId(snowflake.nextId());
+        newComment.setComment(commentRequest.getComment());
+        newComment.setPet(dbPet);
+        newComment.setUser(userSupport.getCurrentUser());
+        commentRepository.save(newComment);
+        dbPet.getComments().add(newComment);
+        petRepository.save(dbPet);
+        return dbPet;
+    }
+
 }

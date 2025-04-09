@@ -17,10 +17,17 @@ public class AccountController {
 
     private final AccountService accountService;
 
-    @PostMapping("/login")
+    @PostMapping("/adminLogin")
     @SneakyThrows
-    private JsonResponse<String> signUp(@RequestBody User user) {
-        String token = accountService.generateToken(user);
+    private JsonResponse<String> signUpAdmin(@RequestBody User user) {
+        String token = accountService.generateAdminToken(user);
+        return JsonResponse.success(token);
+    }
+
+    @PostMapping("/userLogin")
+    @SneakyThrows
+    private JsonResponse<String> signUpUser(@RequestBody User user) {
+        String token = accountService.generateUserToken(user);
         return JsonResponse.success(token);
     }
 

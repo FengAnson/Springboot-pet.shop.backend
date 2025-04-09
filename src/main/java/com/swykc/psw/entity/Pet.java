@@ -3,6 +3,7 @@ package com.swykc.psw.entity;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.context.annotation.Configuration;
@@ -44,6 +45,7 @@ public class Pet {
     private Long birthDate;
 
     @Column(name = "sale_status", nullable = false)
+    @Schema(description = "表示宠物是否已售出，true表示已售出，false表示未售出。")
     private Boolean saleStatus;
 
     @ManyToOne(cascade = CascadeType.MERGE)
@@ -51,6 +53,7 @@ public class Pet {
     private Type type;
 
     @OneToMany(mappedBy = "pet", fetch = FetchType.EAGER)
+    @OrderBy("createdAt DESC")
     @JsonManagedReference
     private List<Comment> comments;
 

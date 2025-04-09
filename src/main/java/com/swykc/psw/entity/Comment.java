@@ -1,6 +1,6 @@
 package com.swykc.psw.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.persistence.*;
@@ -30,7 +30,7 @@ public class Comment {
 
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "pet_id", referencedColumnName = "pet_id", nullable = false)
-    @JsonIgnore()
+    @JsonBackReference
     private Pet pet;
 
     @CreatedDate

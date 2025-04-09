@@ -31,7 +31,7 @@ public class DataInitializer {
     @PostConstruct
     public void initialize() throws NoSuchAlgorithmException {
 
-        initializeRSA();
+        // initializeRSA();
 
         initializeRole();
 

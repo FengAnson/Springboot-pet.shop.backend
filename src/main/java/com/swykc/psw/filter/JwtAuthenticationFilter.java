@@ -32,10 +32,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final AuthenticationErrorHandler authenticationErrorHandler;
 
     private static final Set<String> EXCLUDED_PATHS = Set.of(
-            "/api/v1/auth/login",
+            "/api/v1/auth/adminLogin",
+            "/api/v1/auth/userLogin",
             "/api/v1/auth/register",
             "/api/v1/key/rsaPublicKey",
-            "/api/v1/user/**",
             "/api/v1/chat/**"
     );
 

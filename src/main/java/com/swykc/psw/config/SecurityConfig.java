@@ -40,7 +40,8 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(
-                            "/api/v1/auth/login",
+                            "/api/v1/auth/adminLogin",
+                            "/api/v1/auth/userLogin",
                             "/api/v1/auth/register",
                             "/api/v1/key/rsaPublicKey",
                             "/api/v1/chat/**"
@@ -49,12 +50,8 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/v1/admin/**")
                             .hasAnyAuthority(Role.Type.ROLE_ADMIN.getValue())
-
-//                        .requestMatchers("/api/v1/user/**")
-//                            .hasAnyAuthority(
-//                                    Role.Type.ROLE_ADMIN.getValue(),
-//                                    Role.Type.ROLE_USER.getValue()
-//                            )
+                        .requestMatchers("/api/v1/user/**")
+                            .hasAnyAuthority(Role.Type.ROLE_USER.getValue())
 
                         .anyRequest()
                             .authenticated()
@@ -92,8 +89,6 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
-
-
 
     @Bean
     @SneakyThrows
