@@ -41,6 +41,9 @@ public class Pet {
     @Column(name = "weight", nullable = false)
     private String weight;
 
+    @Column(name = "stream_url")
+    private String streamUrl;
+
     @Column(name = "birth_date", nullable = false)
     private Long birthDate;
 

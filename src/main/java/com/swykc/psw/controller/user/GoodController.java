@@ -23,8 +23,8 @@ public class GoodController {
     public JsonResponse<PageVo<Good>> getGoodList(
             @RequestParam(name = "pageNum", defaultValue = "0") int pageNum,
             @RequestParam(name = "pageSize", defaultValue = "6") int pageSize,
-            @RequestParam(name = "minPrice") BigDecimal minPrice,
-            @RequestParam(name = "maxPrice") BigDecimal maxPrice,
+            @RequestParam(name = "minPrice", required = false) BigDecimal minPrice,
+            @RequestParam(name = "maxPrice", required = false) BigDecimal maxPrice,
             @ModelAttribute Good good) {
 
         PageRequest pageRequest = PageRequest.of(pageNum, pageSize);

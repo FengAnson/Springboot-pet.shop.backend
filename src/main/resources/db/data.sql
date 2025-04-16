@@ -26,21 +26,21 @@ VALUES
     ('8', '啮齿类', '啮齿类是哺乳纲啮齿目动物的统称，它们具有一对不断生长的门牙，需要通过啃咬来磨损。啮齿类动物种类繁多，包括老鼠、松鼠、兔子、豚鼠等。它们在生态系统中扮演着重要的角色，同时也是一些疾病的传播者。');
 
 
-INSERT INTO `psw_pet` (pet_id, pet_name, description, image, type_id, color, sex, weight, birth_date, sale_status)
+INSERT INTO `psw_pet` (pet_id, pet_name, description, image, type_id, color, sex, weight, birth_date, sale_status,stream_url)
 VALUES
-    ('1', '斗牛犬', '英国斗牛犬，肌肉发达，性格温顺，适合家庭饲养。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img01.jpg', 2, '黑白', '雌性', 23, 1726694400000, 1), -- 2024-09-19
-    ('2', '短毛猫', '英国短毛猫，性格安静，独立，毛发短而浓密。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img02.jpg', 1, '蓝色', '雄性', 5, 1727731200000, 1), -- 2024-09-30
-    ('3', '棉尾兔', '棉尾兔，体型小巧，性格温顺，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img03.jpg', 4, '白色', '雌性', 1, 1728595200000, 1), -- 2024-10-10
-    ('4', '虎皮鹦鹉', '虎皮鹦鹉，聪明活泼，善于模仿声音，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img04.jpg', 3, '黄色', '雄性', 0.1, 1729459200000, 1), -- 2024-10-21
-    ('5', '埃及猫', '埃及猫，优雅高贵，性格独立，毛发光滑。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img05.jpg', 1, '黄棕色', '雌性', 5, 1728595200000, 0), -- 2024-10-10
-    ('6', '牧羊犬', '德国牧羊犬，聪明忠诚，适应性强，适合作为工作犬或宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img06.jpg', 2, '黑棕', '雄性', 30, 1730323200000, 0), -- 2024-11-01
-    ('7', '比格犬', '比格犬，活泼好动，嗅觉灵敏，适合作为宠物或工作犬。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img07.jpg', 2, '三色', '雌性', 15, 1731187200000, 0), -- 2024-11-11
-    ('8', '哈士奇', '西伯利亚哈士奇，精力充沛，性格友好，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img08.png', 2, '灰白', '雄性', 25, 1732051200000, 0), -- 2024-11-21
-    ('9', '布偶猫', '布偶猫，温顺安静，毛发柔软，适合作为家庭宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img09.png', 1, '蓝白', '雌性', 6, 1732915200000, 0), -- 2024-12-01
-    ('10', '孔雀鱼', '孔雀鱼，色彩艳丽，体型小巧，性情温和，适合水族爱好者饲养。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img10.png', 5, '彩虹色', '雄性', 0.02, 1733779200000, 0), -- 2024-12-11
-    ('11', '玉米蛇', '玉米蛇，无毒，性格温顺，体色多变，是爬宠爱好者的理想选择。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img11.png', 6, '橙红', '雌性', 0.5, 1734643200000, 0), -- 2024-12-21
-    ('12', '独角仙', '独角仙，体型强壮，角状突出，活泼好动，适合昆虫爱好者收藏。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img12.png', 7, '黑色', '雄性', 0.05, 1735507200000, 0), -- 2024-12-31
-    ('13', '罗博罗夫斯基仓鼠', '罗博罗夫斯基仓鼠，体型迷你，动作敏捷，性格活泼，适合小型宠物爱好者。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img13.png', 8, '棕灰', '雌性', 0.03, 1736371200000, 0); -- 2025-01-10
+    ('1', '斗牛犬', '英国斗牛犬，肌肉发达，性格温顺，适合家庭饲养。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img01.jpg', 2, '黑白', '雌性', 23, 1726694400000, 1,'http://192.168.224.17/'), -- 2024-09-19
+    ('2', '短毛猫', '英国短毛猫，性格安静，独立，毛发短而浓密。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img02.jpg', 1, '蓝色', '雄性', 5, 1727731200000, 1,''), -- 2024-09-30
+    ('3', '棉尾兔', '棉尾兔，体型小巧，性格温顺，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img03.jpg', 4, '白色', '雌性', 1, 1728595200000, 1,''), -- 2024-10-10
+    ('4', '虎皮鹦鹉', '虎皮鹦鹉，聪明活泼，善于模仿声音，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img04.jpg', 3, '黄色', '雄性', 0.1, 1729459200000, 1,''), -- 2024-10-21
+    ('5', '埃及猫', '埃及猫，优雅高贵，性格独立，毛发光滑。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img05.jpg', 1, '黄棕色', '雌性', 5, 1728595200000, 0,''), -- 2024-10-10
+    ('6', '牧羊犬', '德国牧羊犬，聪明忠诚，适应性强，适合作为工作犬或宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img06.jpg', 2, '黑棕', '雄性', 30, 1730323200000, 0,''), -- 2024-11-01
+    ('7', '比格犬', '比格犬，活泼好动，嗅觉灵敏，适合作为宠物或工作犬。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img07.jpg', 2, '三色', '雌性', 15, 1731187200000, 0,''), -- 2024-11-11
+    ('8', '哈士奇', '西伯利亚哈士奇，精力充沛，性格友好，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img08.png', 2, '灰白', '雄性', 25, 1732051200000, 0,''), -- 2024-11-21
+    ('9', '布偶猫', '布偶猫，温顺安静，毛发柔软，适合作为家庭宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img09.png', 1, '蓝白', '雌性', 6, 1732915200000, 0,''), -- 2024-12-01
+    ('10', '孔雀鱼', '孔雀鱼，色彩艳丽，体型小巧，性情温和，适合水族爱好者饲养。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img10.png', 5, '彩虹色', '雄性', 0.02, 1733779200000, 0,''), -- 2024-12-11
+    ('11', '玉米蛇', '玉米蛇，无毒，性格温顺，体色多变，是爬宠爱好者的理想选择。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img11.png', 6, '橙红', '雌性', 0.5, 1734643200000, 0,''), -- 2024-12-21
+    ('12', '独角仙', '独角仙，体型强壮，角状突出，活泼好动，适合昆虫爱好者收藏。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img12.png', 7, '黑色', '雄性', 0.05, 1735507200000, 0,''), -- 2024-12-31
+    ('13', '罗博罗夫斯基仓鼠', '罗博罗夫斯基仓鼠，体型迷你，动作敏捷，性格活泼，适合小型宠物爱好者。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img13.png', 8, '棕灰', '雌性', 0.03, 1736371200000, 0,''); -- 2025-01-10
 
 INSERT INTO `psw_good` (good_id, good_name, price, stock, description, image)
 VALUES
@@ -98,3 +98,18 @@ VALUES
     (2,2,2,1732915200000,0),
     (3,3,3,1732915200000,0),
     (4,4,4,1732915200000,0);
+
+INSERT INTO `psw_good_order` (good_order_id, user_id, good_id, created_at, total_price, count, shipping_status)
+VALUES
+    (1, 1, 7, 1732915200000, '30.00', 3, 0),
+    (2, 2, 6, 1732915200000, '24.00', 2, 0),
+    (3, 3, 5, 1732915200000, '30.00', 3, 0),
+    (4, 4, 4, 1732915200000, '24.00', 2, 0),
+    (5, 1, 3, 1732915200000, '30.00', 3, 0),
+    (6, 5, 3, 1732915200000, '24.00', 2, 0),
+    (7, 1, 3, 1732915200000, '30.00', 3, 0),
+    (8, 6, 2, 1732915200000, '24.00', 2, 0),
+    (9, 1, 3, 1732915200000, '30.00', 3, 0);
+
+# INSERT INTO psw_health_record (health_record_id, pet_id, records)
+# VALUES (1,1,'[{"timestamp": 1713283200000,"temperature": 38.1,"status": "healthy"},{"timestamp": 1713369600000,"temperature": 39.0,"status": "fever"}]');

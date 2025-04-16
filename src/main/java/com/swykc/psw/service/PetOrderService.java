@@ -37,4 +37,12 @@ public class PetOrderService {
                 .orElseThrow(() -> new ConditionException("订单不存在"));
     }
 
+    public void deletePetOrder(Long id) {
+        PetOrder dbPetOrder = petOrderRepository.findById(id)
+                .orElseThrow(() -> new ConditionException("订单不存在"));
+        Pet dbPet = dbPetOrder.getPet();
+        dbPet.setSaleStatus(false);
+        petRepository.save(dbPet);
+        petOrderRepository.deleteById(id);
+    }
 }

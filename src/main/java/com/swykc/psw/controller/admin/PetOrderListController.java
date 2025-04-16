@@ -17,7 +17,7 @@ public class PetOrderListController {
     private final PetOrderRepository petOrderRepository;
 
     @GetMapping("/petOrderList")
-    public JsonResponse<PageVo<PetOrder>> getTypeList(
+    public JsonResponse<PageVo<PetOrder>> getPetOrderList(
             @RequestParam(name = "pageNum", defaultValue = "0") int pageNum,
             @RequestParam(name = "pageSize", defaultValue = "6") int pageSize
     ){
@@ -25,7 +25,7 @@ public class PetOrderListController {
         return JsonResponse.success(PageVo.from(petOrderRepository.findAll(pageRequest)));
     }
 
-    @PutMapping("/shipment/{id}")
+    @PutMapping("/petOrderShipment/{id}")
     public JsonResponse<PetOrder> updateShipment(@PathVariable Long id){
         PetOrder dbPetOrder = petOrderRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("订单不存在"));
@@ -33,7 +33,7 @@ public class PetOrderListController {
         return JsonResponse.success(petOrderRepository.save(dbPetOrder));
     }
 
-    @PutMapping("/cancelShipment/{id}")
+    @PutMapping("/petOrderCancelShipment/{id}")
     public JsonResponse<PetOrder> updateCancelShipment(@PathVariable Long id){
         PetOrder dbPetOrder = petOrderRepository.findById(id)
                 .orElseThrow(() -> new ConditionException("订单不存在"));

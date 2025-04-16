@@ -8,6 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PetOrderRepository extends JpaRepository<PetOrder, Long> {
 
-    Page<PetOrder> findByUser(User currentUser, Pageable pageable);
+    Page<PetOrder> findByUser(User user, Pageable pageable);
 
 }

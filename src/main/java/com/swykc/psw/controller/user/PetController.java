@@ -64,4 +64,5 @@ public class PetController {
     public JsonResponse<Pet> createComment(@PathVariable Long id, @RequestBody CommentRequest commentRequest){
         return JsonResponse.success(petService.createComment(id, commentRequest));
     }
+
 }
