@@ -1,17 +1,17 @@
 INSERT INTO `psw_user` (user_id, username, password, sex, age, phone, Avatar, email, role_id)
-VALUES ('1', 'zhangsan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 100, 'test_1', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img01.png', 'zhangsan@outlook.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('2', 'lisi', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', 200, 'test_2', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img02.png', 'lisi@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('3', 'wangwu', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 300, 'test_3', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img03.png', 'wangwu@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('4', 'fanfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', 400, 'test_4', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img04.png', 'fanfei@gmail.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('5', 'test', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 20, 'test_5', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img05.png', 'null@gmail.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('6', 'songyifan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 18, '18867102143', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img06.jpg', 'sanwenyukaochi@gmail.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('7', 'dongqinfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 19, '18757949251', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img07.jpg', 'dqf287373@163.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('8', 'chenjiongda', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 20, '17369643357', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img08.jpg', '1759552959@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('9', 'huyuheng', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 21, '18368282853', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img09.jpg', '3077640736@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('10', 'fengyinan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 22, '15068167610', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img10.jpg', 'fengyinan@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('11', 'pengyanjing', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 23, '19518554698', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img11.jpg', 'pengyanjing@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('12', 'tongyuting', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 24, '13735629254', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img12.jpg', 'tongyuting@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
-       ('13', 'wujunwei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 20, '13175932851', 'https://psw.sanwenyukaochi.cloudns.org/UserAvatars/avatar_img13.jpg', 'wujunwei@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER'));
+VALUES ('1', 'zhangsan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 100, 'test_1', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img01.png', 'zhangsan@outlook.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('2', 'lisi', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', 200, 'test_2', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img02.png', 'lisi@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('3', 'wangwu', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 300, 'test_3', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img03.png', 'wangwu@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('4', 'fanfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '女', 400, 'test_4', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img04.png', 'fanfei@gmail.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('5', 'test', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 20, 'test_5', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img05.png', 'null@gmail.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('6', 'songyifan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 18, '18867102143', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img06.jpg', 'sanwenyukaochi@gmail.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('7', 'dongqinfei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 19, '18757949251', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img07.jpg', 'dqf287373@163.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('8', 'chenjiongda', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 20, '17369643357', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img08.jpg', '1759552959@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('9', 'huyuheng', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 21, '18368282853', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img09.jpg', '3077640736@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('10', 'fengyinan', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 22, '15068167610', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img10.jpg', 'fengyinan@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('11', 'pengyanjing', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 23, '19518554698', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img11.jpg', 'pengyanjing@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('12', 'tongyuting', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 24, '13735629254', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img12.jpg', 'tongyuting@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER')),
+       ('13', 'wujunwei', '$2a$10$Qx/.5N3GcAYQA3m13lgLJu5ogh1lk/E38kAOl8dggAbj3PVL7l13O', '男', 20, '13175932851', 'https://crs.sanwenyukaochi.cn/UserAvatars/avatar_img13.jpg', 'wujunwei@qq.com', (SELECT role_id FROM `psw_role` WHERE role = 'ROLE_USER'));
 
 
 INSERT INTO `psw_type` (type_id, type_name, type_feature)
@@ -28,29 +28,29 @@ VALUES
 
 INSERT INTO `psw_pet` (pet_id, pet_name, description, image, type_id, color, sex, weight, birth_date, sale_status,stream_url)
 VALUES
-    ('1', '斗牛犬', '英国斗牛犬，肌肉发达，性格温顺，适合家庭饲养。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img01.jpg', 2, '黑白', '雌性', 23, 1726694400000, 1,'http://192.168.224.17/'), -- 2024-09-19
-    ('2', '短毛猫', '英国短毛猫，性格安静，独立，毛发短而浓密。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img02.jpg', 1, '蓝色', '雄性', 5, 1727731200000, 1,''), -- 2024-09-30
-    ('3', '棉尾兔', '棉尾兔，体型小巧，性格温顺，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img03.jpg', 4, '白色', '雌性', 1, 1728595200000, 1,''), -- 2024-10-10
-    ('4', '虎皮鹦鹉', '虎皮鹦鹉，聪明活泼，善于模仿声音，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img04.jpg', 3, '黄色', '雄性', 0.1, 1729459200000, 1,''), -- 2024-10-21
-    ('5', '埃及猫', '埃及猫，优雅高贵，性格独立，毛发光滑。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img05.jpg', 1, '黄棕色', '雌性', 5, 1728595200000, 0,''), -- 2024-10-10
-    ('6', '牧羊犬', '德国牧羊犬，聪明忠诚，适应性强，适合作为工作犬或宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img06.jpg', 2, '黑棕', '雄性', 30, 1730323200000, 0,''), -- 2024-11-01
-    ('7', '比格犬', '比格犬，活泼好动，嗅觉灵敏，适合作为宠物或工作犬。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img07.jpg', 2, '三色', '雌性', 15, 1731187200000, 0,''), -- 2024-11-11
-    ('8', '哈士奇', '西伯利亚哈士奇，精力充沛，性格友好，适合作为宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img08.png', 2, '灰白', '雄性', 25, 1732051200000, 0,''), -- 2024-11-21
-    ('9', '布偶猫', '布偶猫，温顺安静，毛发柔软，适合作为家庭宠物。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img09.png', 1, '蓝白', '雌性', 6, 1732915200000, 0,''), -- 2024-12-01
-    ('10', '孔雀鱼', '孔雀鱼，色彩艳丽，体型小巧，性情温和，适合水族爱好者饲养。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img10.png', 5, '彩虹色', '雄性', 0.02, 1733779200000, 0,''), -- 2024-12-11
-    ('11', '玉米蛇', '玉米蛇，无毒，性格温顺，体色多变，是爬宠爱好者的理想选择。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img11.png', 6, '橙红', '雌性', 0.5, 1734643200000, 0,''), -- 2024-12-21
-    ('12', '独角仙', '独角仙，体型强壮，角状突出，活泼好动，适合昆虫爱好者收藏。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img12.png', 7, '黑色', '雄性', 0.05, 1735507200000, 0,''), -- 2024-12-31
-    ('13', '罗博罗夫斯基仓鼠', '罗博罗夫斯基仓鼠，体型迷你，动作敏捷，性格活泼，适合小型宠物爱好者。', 'https://psw.sanwenyukaochi.cloudns.org/PetsImage/pet_img13.png', 8, '棕灰', '雌性', 0.03, 1736371200000, 0,''); -- 2025-01-10
+    ('1', '斗牛犬', '英国斗牛犬，肌肉发达，性格温顺，适合家庭饲养。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img01.jpg', 2, '黑白', '雌性', 23, 1726694400000, 1,'http://192.168.224.17/'), -- 2024-09-19
+    ('2', '短毛猫', '英国短毛猫，性格安静，独立，毛发短而浓密。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img02.jpg', 1, '蓝色', '雄性', 5, 1727731200000, 1,''), -- 2024-09-30
+    ('3', '棉尾兔', '棉尾兔，体型小巧，性格温顺，适合作为宠物。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img03.jpg', 4, '白色', '雌性', 1, 1728595200000, 1,''), -- 2024-10-10
+    ('4', '虎皮鹦鹉', '虎皮鹦鹉，聪明活泼，善于模仿声音，适合作为宠物。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img04.jpg', 3, '黄色', '雄性', 0.1, 1729459200000, 1,''), -- 2024-10-21
+    ('5', '埃及猫', '埃及猫，优雅高贵，性格独立，毛发光滑。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img05.jpg', 1, '黄棕色', '雌性', 5, 1728595200000, 0,''), -- 2024-10-10
+    ('6', '牧羊犬', '德国牧羊犬，聪明忠诚，适应性强，适合作为工作犬或宠物。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img06.jpg', 2, '黑棕', '雄性', 30, 1730323200000, 0,''), -- 2024-11-01
+    ('7', '比格犬', '比格犬，活泼好动，嗅觉灵敏，适合作为宠物或工作犬。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img07.jpg', 2, '三色', '雌性', 15, 1731187200000, 0,''), -- 2024-11-11
+    ('8', '哈士奇', '西伯利亚哈士奇，精力充沛，性格友好，适合作为宠物。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img08.png', 2, '灰白', '雄性', 25, 1732051200000, 0,''), -- 2024-11-21
+    ('9', '布偶猫', '布偶猫，温顺安静，毛发柔软，适合作为家庭宠物。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img09.png', 1, '蓝白', '雌性', 6, 1732915200000, 0,''), -- 2024-12-01
+    ('10', '孔雀鱼', '孔雀鱼，色彩艳丽，体型小巧，性情温和，适合水族爱好者饲养。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img10.png', 5, '彩虹色', '雄性', 0.02, 1733779200000, 0,''), -- 2024-12-11
+    ('11', '玉米蛇', '玉米蛇，无毒，性格温顺，体色多变，是爬宠爱好者的理想选择。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img11.png', 6, '橙红', '雌性', 0.5, 1734643200000, 0,''), -- 2024-12-21
+    ('12', '独角仙', '独角仙，体型强壮，角状突出，活泼好动，适合昆虫爱好者收藏。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img12.png', 7, '黑色', '雄性', 0.05, 1735507200000, 0,''), -- 2024-12-31
+    ('13', '罗博罗夫斯基仓鼠', '罗博罗夫斯基仓鼠，体型迷你，动作敏捷，性格活泼，适合小型宠物爱好者。', 'https://crs.sanwenyukaochi.cn/PetsImage/pet_img13.png', 8, '棕灰', '雌性', 0.03, 1736371200000, 0,''); -- 2025-01-10
 
 INSERT INTO `psw_good` (good_id, good_name, price, stock, description, image)
 VALUES
-    ('1', '猫粮', '23.00', 30, '优质猫粮，富含多种营养成分，适合各年龄段猫咪食用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img01.png'),
-    ('2', '狗粮', '12.00', 17, '营养均衡的狗粮，含有丰富蛋白质和维生素，有助于狗狗健康成长。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img02.png'),
-    ('3', '宠物箱', '10.00', 100, '便携式宠物箱，透气性好，适合宠物出行或短暂寄养使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img03.png'),
-    ('4', '宠物窝', '150.00', 10, '柔软舒适的宠物窝，采用优质材料制作，给宠物提供温暖的休息空间。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img04.png'),
-    ('5', '初级猫砂', '10.00', 30, '经济实惠的猫砂，具有良好的吸水性和除臭效果，适合日常使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png'),
-    ('6', '中级猫砂', '100.00', 3, '高效凝结猫砂，除臭效果佳，适合有较高洁净需求的家庭使用。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png'),
-    ('7', '高级猫砂', '110.00', 3, '顶级无尘猫砂，天然环保，极强的吸附力，确保宠物卫生健康。', 'https://psw.sanwenyukaochi.cloudns.org/GoodsImage/good_img05.png');
+    ('1', '猫粮', '23.00', 30, '优质猫粮，富含多种营养成分，适合各年龄段猫咪食用。', 'https://crs.sanwenyukaochi.cn/GoodsImage/good_img01.png'),
+    ('2', '狗粮', '12.00', 17, '营养均衡的狗粮，含有丰富蛋白质和维生素，有助于狗狗健康成长。', 'https://crs.sanwenyukaochi.cn/GoodsImage/good_img02.png'),
+    ('3', '宠物箱', '10.00', 100, '便携式宠物箱，透气性好，适合宠物出行或短暂寄养使用。', 'https://crs.sanwenyukaochi.cn/GoodsImage/good_img03.png'),
+    ('4', '宠物窝', '150.00', 10, '柔软舒适的宠物窝，采用优质材料制作，给宠物提供温暖的休息空间。', 'https://crs.sanwenyukaochi.cn/GoodsImage/good_img04.png'),
+    ('5', '初级猫砂', '10.00', 30, '经济实惠的猫砂，具有良好的吸水性和除臭效果，适合日常使用。', 'https://crs.sanwenyukaochi.cn/GoodsImage/good_img05.png'),
+    ('6', '中级猫砂', '100.00', 3, '高效凝结猫砂，除臭效果佳，适合有较高洁净需求的家庭使用。', 'https://crs.sanwenyukaochi.cn/GoodsImage/good_img05.png'),
+    ('7', '高级猫砂', '110.00', 3, '顶级无尘猫砂，天然环保，极强的吸附力，确保宠物卫生健康。', 'https://crs.sanwenyukaochi.cn/GoodsImage/good_img05.png');
 
 
 INSERT INTO `psw_notice` (notice_id, notice_title, notice_content, created_at, create_by)
@@ -81,16 +81,16 @@ VALUES
 
 INSERT INTO `psw_forum` (forum_id, forum_title, forum_content, create_by, forum_image, created_at)
 VALUES
-    ('1', '狗狗耳朵卡棉花', '狗狗耳朵卡棉花太深了以至于自己实在拿不出来，带到宠物医院是王医生帮狗狗拿出来的，因为狗狗太抗拒打了点麻醉，完成后王医生还耐心讲解怎么科学养狗，问了之前有什么不正常的情况，判断出我家狗狗胃不太好，建议少吃肉！总体来说很不错，医院环境很好，助理小哥也很温柔负责！', 1, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img01.jpg', 1732915200000),
-    ('2', '买狗经历', '真的可以说是这家店的忠实粉丝了，狗狗在这儿买，非常健康，现在三岁了，这三年一直在这里做的美容服务，驱虫和疫苗也都是在这里做的。 有一次吃坏了，半夜急诊，医生也非常有耐心。总之在这边就是非常安心', 2, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img02.jpg', 1732915200000),
-    ('3', '狗狗得了皮肤病怎么办', '口服欣宠克，一月一次。面积小的蠕形螨感染可以吃驱虫药。面积大的蠕形螨感染，除了欣宠克杀虫，还要配合使用速诺等抗生素去处理皮肤溃烂带来的细菌感染，或用诗华多可素/康泰乐洗浴治疗细菌感染。', 3, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img03.jpg', 1732915200000),
-    ('4', '宠物营养补充', '宠物的营养非常重要，尤其是小型犬，经常有缺乏某些营养的情况。建议主人们给宠物搭配一些高质量的营养补充剂，尤其是Omega-3和维生素E，可以有效促进宠物的健康。', 4, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img04.jpg', 1732915200000),
-    ('5', '如何挑选健康宠物', '挑选健康的宠物非常重要，首先需要注意的是宠物的眼睛要清亮，毛发是否顺滑且没有脱落，耳朵要干净，没有异味。可以请店主提供宠物的健康证明以及疫苗接种记录。', 5, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img05.jpg', 1732915200000),
-    ('6', '如何判断宠物是否有过敏症状', '宠物过敏症状可能包括皮肤瘙痒、掉毛、频繁打喷嚏等。尤其是季节交替时，宠物可能更容易出现过敏反应。如果发现宠物表现出这些症状，建议带它去兽医那里做过敏源测试，以便得到准确的诊断。', 6, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img06.jpg', 1732915200000),
-    ('7', '如何训练宠物听从指令', '训练宠物听从指令首先要有耐心和正确的训练方法。使用积极强化训练法，比如奖励宠物做对动作，逐渐让它形成条件反射。常见的基本指令如“坐下”，“来”等，可以通过反复练习和奖励建立良好的行为习惯。', 7, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img07.jpg', 1732915200000),
-    ('8', '如何选择宠物食品', '为宠物选择食品时，最好选择高质量的品牌，特别是成分清晰、无添加的天然食品。每种宠物的饮食需求不同，要根据其年龄、体型和健康状况选择合适的食物。宠物的饮食中应含有足够的蛋白质、维生素和矿物质。', 8, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img08.jpg', 1732915200000),
-    ('9', '宠物日常护理小贴士', '宠物日常护理包括保持清洁、定期洗澡、修剪指甲、刷牙等。除了这些，定期检查宠物的耳朵、眼睛和皮肤是否有异常，也是非常重要的。这样可以预防宠物健康问题的发生。', 9, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img09.jpg', 1732915200000),
-    ('10', '如何缓解宠物的分离焦虑', '宠物的分离焦虑常表现为不停叫、破坏家具等行为。为缓解这一问题，主人可以通过逐渐延长离开宠物的时间、提供安全感和玩具等方式，帮助宠物适应主人外出的情况。', 10, 'https://psw.sanwenyukaochi.cloudns.org/ForumsImage/forum_img10.jpg', 1732915200000);
+    ('1', '狗狗耳朵卡棉花', '狗狗耳朵卡棉花太深了以至于自己实在拿不出来，带到宠物医院是王医生帮狗狗拿出来的，因为狗狗太抗拒打了点麻醉，完成后王医生还耐心讲解怎么科学养狗，问了之前有什么不正常的情况，判断出我家狗狗胃不太好，建议少吃肉！总体来说很不错，医院环境很好，助理小哥也很温柔负责！', 1, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img01.jpg', 1732915200000),
+    ('2', '买狗经历', '真的可以说是这家店的忠实粉丝了，狗狗在这儿买，非常健康，现在三岁了，这三年一直在这里做的美容服务，驱虫和疫苗也都是在这里做的。 有一次吃坏了，半夜急诊，医生也非常有耐心。总之在这边就是非常安心', 2, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img02.jpg', 1732915200000),
+    ('3', '狗狗得了皮肤病怎么办', '口服欣宠克，一月一次。面积小的蠕形螨感染可以吃驱虫药。面积大的蠕形螨感染，除了欣宠克杀虫，还要配合使用速诺等抗生素去处理皮肤溃烂带来的细菌感染，或用诗华多可素/康泰乐洗浴治疗细菌感染。', 3, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img03.jpg', 1732915200000),
+    ('4', '宠物营养补充', '宠物的营养非常重要，尤其是小型犬，经常有缺乏某些营养的情况。建议主人们给宠物搭配一些高质量的营养补充剂，尤其是Omega-3和维生素E，可以有效促进宠物的健康。', 4, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img04.jpg', 1732915200000),
+    ('5', '如何挑选健康宠物', '挑选健康的宠物非常重要，首先需要注意的是宠物的眼睛要清亮，毛发是否顺滑且没有脱落，耳朵要干净，没有异味。可以请店主提供宠物的健康证明以及疫苗接种记录。', 5, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img05.jpg', 1732915200000),
+    ('6', '如何判断宠物是否有过敏症状', '宠物过敏症状可能包括皮肤瘙痒、掉毛、频繁打喷嚏等。尤其是季节交替时，宠物可能更容易出现过敏反应。如果发现宠物表现出这些症状，建议带它去兽医那里做过敏源测试，以便得到准确的诊断。', 6, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img06.jpg', 1732915200000),
+    ('7', '如何训练宠物听从指令', '训练宠物听从指令首先要有耐心和正确的训练方法。使用积极强化训练法，比如奖励宠物做对动作，逐渐让它形成条件反射。常见的基本指令如“坐下”，“来”等，可以通过反复练习和奖励建立良好的行为习惯。', 7, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img07.jpg', 1732915200000),
+    ('8', '如何选择宠物食品', '为宠物选择食品时，最好选择高质量的品牌，特别是成分清晰、无添加的天然食品。每种宠物的饮食需求不同，要根据其年龄、体型和健康状况选择合适的食物。宠物的饮食中应含有足够的蛋白质、维生素和矿物质。', 8, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img08.jpg', 1732915200000),
+    ('9', '宠物日常护理小贴士', '宠物日常护理包括保持清洁、定期洗澡、修剪指甲、刷牙等。除了这些，定期检查宠物的耳朵、眼睛和皮肤是否有异常，也是非常重要的。这样可以预防宠物健康问题的发生。', 9, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img09.jpg', 1732915200000),
+    ('10', '如何缓解宠物的分离焦虑', '宠物的分离焦虑常表现为不停叫、破坏家具等行为。为缓解这一问题，主人可以通过逐渐延长离开宠物的时间、提供安全感和玩具等方式，帮助宠物适应主人外出的情况。', 10, 'https://crs.sanwenyukaochi.cn/ForumsImage/forum_img10.jpg', 1732915200000);
 
 INSERT INTO psw_pet_order (pet_order_id, user_id, pet_id, created_at, shipping_status)
 VALUES
